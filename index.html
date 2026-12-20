@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tyler Bosch · Design Strategy from pixel to policy</title>
+<meta name="claude:search" content="A one-page design portfolio. Stacked colored bands open in place into 4 case studies: a brand system, internal finance tools, an ecommerce delivery redesign and organizational design at a nonprofit. Each study pairs short first-person claims with work images and captions, with a resume link in the header.">
 <meta name="description" content="Design Strategy from pixel to policy. Brand, product, enterprise systems, organizations.">
 <link rel="canonical" href="https://www.tylerbosch.com/">
 <meta property="og:type" content="website">
@@ -20,359 +21,481 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <style>
+/* visual-system v1 (2026-12-17). One source for type, space, color. Built into index.html by build_studies.py. */
 :root{
+  /* color: the towel palette */
   --navy:#1c2538; --cream:#e6e2d8; --edge:#f7f4ef;
   --powder:#8aa2ab; --green:#31705a; --teal:#296874;
-  --pink:#d53f6b; --red:#b22846; --yellow:#ecc45a;
+  --pink:#b42d53; /* deepened from #d53f6b so cream text holds 4.5:1 */ --red:#b22846; --yellow:#ecc45a;
   --ink2l:#465068; --ink2n:#b9c6cc;
-  --lv-brand:var(--yellow); --lv-product:var(--pink); --lv-system:var(--teal);
-  --lv-service:var(--powder); --lv-organization:var(--green);
-  --gut:clamp(20px,5vw,72px);
-  --max:1320px;
+
+  /* type: 5 sizes, 2 weights. Small steps at the bottom for reading, a big jump to display. */
   --sans:'Schibsted Grotesk','Helvetica Neue',Helvetica,sans-serif;
   --mono:'Spline Sans Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
-  --body:clamp(17px,0.3vw + 15.8px,20px);
+  --fs-1:13px;                                  /* mono labels, dates */
+  --fs-2:16px;                                  /* captions, links, small */
+  --fs-3:clamp(17px,0.3vw + 15.8px,20px);       /* body */
+  --fs-4:clamp(22px,1.2vw + 16px,32px);         /* line under the title, header */
+  --fs-5:clamp(32px,3.6vw + 14px,64px);         /* study titles */
+  --w-reg:400; --w-bold:700;
+  --lh-display:1.02; --lh-lead:1.25; --lh-body:1.6;
+  --track-display:-.035em; --track-lead:-.015em; --track-mono:.06em;
+
+  /* space: 8px base */
+  --s-1:8px; --s-2:16px; --s-3:24px;
+  --s-4:clamp(32px,3.4vw,48px);
+  --s-5:clamp(48px,5.5vw,80px);
+  --s-6:clamp(72px,8vw,128px);
+
+  /* layout */
+  --max:1320px; --gut:clamp(20px,5vw,72px); --measure:34em;
   --ease:cubic-bezier(.65,0,.25,1);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--navy);color:var(--cream);font-family:var(--sans);font-size:var(--body);line-height:1.6;font-weight:400;overflow-x:hidden}
-h1,h2,h3,p,ol,ul{margin:0}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--sans);font-size:var(--fs-3);line-height:var(--lh-body);font-weight:var(--w-reg);overflow-x:hidden;font-kerning:normal}
+h1,h2,h3,p,ol,ul,figure{margin:0}
 ul,ol{padding:0;list-style:none}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-underline-offset:.2em}
+b,strong{font-weight:var(--w-bold)}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-.g-cream :focus-visible,.g-edge :focus-visible{outline-color:var(--red)}
 
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
-.mono{font-family:var(--mono);font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.06em;font-weight:400}
+.mono{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;text-transform:uppercase;letter-spacing:var(--track-mono);font-weight:var(--w-reg)}
 
-.g-navy{background:var(--navy);color:var(--cream)}
-.g-cream{background:var(--cream);color:var(--navy)}
-.g-edge{background:var(--edge);color:var(--navy)}
-.rule{display:block;height:2px}
-.r-pink3{height:3px;background:var(--pink)}
-.r-yellow2{height:2px;background:var(--yellow)}
-.gap6{height:6px;background:var(--navy)}
-
-.edge{display:flex;height:8px}
-.edge i{display:block;height:100%}
-.edge.mirror{flex-direction:row-reverse}
-
-.nav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding-block:22px}
-.nav .brand{font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none}
-.nav ul{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
-.nav a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-.nav a:hover{border-bottom-color:currentColor}
-.nav .off{color:var(--ink2n);opacity:.55;cursor:not-allowed}
-
-.hero{padding-block:clamp(56px,9vw,132px) clamp(64px,9vw,128px)}
-.h1{font-size:clamp(46px,7.8vw,112px);font-weight:560;letter-spacing:-.035em;line-height:1.0;text-wrap:balance;max-width:13.5ch}
-.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:24px clamp(32px,5vw,72px);margin-top:clamp(40px,6vw,80px);max-width:1120px}
-.intro p{max-width:34em}
-.intro .p2{color:var(--ink2n)}
-
-.work{padding-block:clamp(72px,9vw,128px)}
-.sec-label{color:var(--ink2l);margin-bottom:clamp(28px,4vw,48px)}
-.weavewrap{--lab:clamp(84px,12vw,168px);--cg:clamp(10px,2.2vw,32px)}
-.weave{display:grid;grid-template-columns:var(--lab) repeat(4,minmax(0,1fr));column-gap:var(--cg)}
-.weave .whead{padding-bottom:10px;color:var(--ink2l);transition:opacity 240ms}
-.weave .whead b{font-weight:500;color:var(--navy)}
-.weave .whead span{display:none}
-.weave .rl{display:flex;align-items:center;color:var(--ink2l);font-size:11px}
-.cell{height:30px;display:flex;align-items:center}
-.cell i{display:block;width:100%;height:12px;background:var(--c);transition:height 240ms var(--ease),opacity 240ms}
-.cell.off i{height:1px;background:rgba(28,37,56,.2)}
-.weave > *[data-s]{cursor:default}
-.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);row-gap:64px;margin-top:clamp(40px,5vw,64px)}
-.study{display:flex;flex-direction:column;gap:12px;transition:opacity 240ms;min-width:0}
-.study .num{color:var(--ink2l)}
-.study h3{font-size:clamp(22px,1vw + 16px,28px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
-.study h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
-.study h3 a:hover,.study h3 a:focus-visible{background-size:100% 2px}
-.study h3 .arr{font-weight:400;margin-left:.2em}
-.study .ctx{color:var(--ink2l)}
-.study .desc{font-size:18px;line-height:1.5;max-width:36em;color:inherit}
-.chips{display:none;flex-wrap:wrap;gap:6px 16px;color:var(--ink2l)}
-.chips span{display:inline-flex;align-items:center;gap:8px}
-.chips i{display:inline-block;width:18px;height:6px;background:var(--c)}
-
-.weavewrap[data-h] .cell i{opacity:.3}
-.weavewrap[data-h] .study,.weavewrap[data-h] .whead{opacity:.45}
-.weavewrap[data-h="0"] [data-s="0"] i,.weavewrap[data-h="1"] [data-s="1"] i,.weavewrap[data-h="2"] [data-s="2"] i,.weavewrap[data-h="3"] [data-s="3"] i{opacity:1}
-.weavewrap[data-h="0"] .study[data-s="0"],.weavewrap[data-h="1"] .study[data-s="1"],.weavewrap[data-h="2"] .study[data-s="2"],.weavewrap[data-h="3"] .study[data-s="3"],
-.weavewrap[data-h="0"] .whead[data-s="0"],.weavewrap[data-h="1"] .whead[data-s="1"],.weavewrap[data-h="2"] .whead[data-s="2"],.weavewrap[data-h="3"] .whead[data-s="3"]{opacity:1}
-.weavewrap[data-h="0"] .cell[data-s="0"]:not(.off) i,.weavewrap[data-h="1"] .cell[data-s="1"]:not(.off) i,.weavewrap[data-h="2"] .cell[data-s="2"]:not(.off) i,.weavewrap[data-h="3"] .cell[data-s="3"]:not(.off) i{height:22px}
-
-.metric{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.metric .cover{font-size:15px;line-height:1.5;max-width:30em}
-.metric .mrule{display:block;height:2px;background:var(--yellow);transform-origin:0 50%}
-.metric .fig{font-size:clamp(26px,1.4vw + 18px,36px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.g-edge .metric .fig,.g-cream .metric .fig{color:var(--red)}
-.g-navy .metric .fig{color:var(--yellow)}
-.g-navy .metric .cover{color:var(--cream)}
-.motion .metric:not(.done) .mrule{transform:scaleX(0)}
-.motion .metric:not(.done) .fig{opacity:0}
-
-.more{padding-block:clamp(64px,8vw,112px) 0}
-.more .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:48px clamp(32px,5vw,72px)}
-.more .mono{color:var(--ink2n);margin-bottom:16px}
-.more li{margin-bottom:10px;color:var(--ink2n);font-size:17px}
-.more li b{color:var(--cream);font-weight:600}
-.more p{color:var(--ink2n);font-size:17px;max-width:34em}
-.contact{padding-block:clamp(64px,8vw,112px) clamp(48px,6vw,80px)}
-.contact .mono{color:var(--ink2n);margin-bottom:18px}
-.contact .mail{font-size:clamp(24px,2.4vw + 12px,44px);font-weight:500;letter-spacing:-.02em;line-height:1.15;word-break:break-word;text-decoration:none;border-bottom:2px solid var(--pink);user-select:all}
-.contact .mail:hover{border-bottom-color:var(--yellow)}
-.contact .row{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:28px;font-size:17px;color:var(--ink2n)}
-.contact .row a{color:var(--cream);text-underline-offset:4px}
-
-.cs-head{padding-block:clamp(48px,7vw,104px) clamp(24px,3vw,40px)}
-.cs-head .meta{color:var(--ink2n);margin-bottom:clamp(24px,3vw,36px)}
-.display{font-size:clamp(34px,4.7vw,68px);font-weight:560;letter-spacing:-.03em;line-height:1.08;max-width:22ch;text-wrap:balance}
-.cs-head .thesis{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(22px,1.5vw + 14px,34px);font-weight:500;line-height:1.3;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}
-.slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:18px clamp(24px,4vw,56px);padding-block:clamp(40px,5.5vw,72px)}
-.slot + .slot{border-top:1px solid rgba(230,226,216,.14)}
-.g-cream .slot + .slot,.g-edge .slot + .slot{border-top-color:rgba(28,37,56,.14)}
-.slot > .mono{padding-top:.45em}
-.g-navy .slot > .mono{color:var(--ink2n)}
-.g-cream .slot > .mono,.g-edge .slot > .mono{color:var(--ink2l)}
-.slot .body{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px);min-width:0}
-.slot .body > p{max-width:36em}
-.g-navy .slot .body > p.sub{color:var(--ink2n)}
-.g-edge .slot .body > p.sub{color:var(--ink2l)}
-.note{font-family:var(--mono);font-size:13px;letter-spacing:.02em;opacity:.62}
-.full{grid-column:1 / -1}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(20px,2.4vw,32px);align-items:start}
-.fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
-.fig a{display:block;line-height:0}
-.fig img{display:block;width:100%;height:auto;max-width:100%;border:1px solid currentColor}
-.fig figcaption{text-transform:none;letter-spacing:.02em;opacity:.72}
-.g-navy .fig img{border-color:var(--ink2n)}
-.g-cream .fig img,.g-edge .fig img{border-color:var(--navy)}
-.held-row{display:flex;flex-direction:column;gap:10px}
-.held-label{opacity:.6}
-.held-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px}
-.held{min-height:96px;padding:12px 14px;border:1px dashed rgba(230,226,216,.32);font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.02em;color:var(--ink2n)}
-.g-cream .held,.g-edge .held{border-color:rgba(28,37,56,.3);color:var(--ink2l)}
-.turn .asks{max-width:36em;color:var(--ink2n);font-size:var(--body)}
-.turn .after-payoff{display:flex;flex-direction:column;gap:20px;margin-top:clamp(28px,4vw,44px)}
-.turn .after-payoff p{max-width:36em}
-.takeaway{font-size:clamp(20px,0.8vw + 16px,26px);line-height:1.5;font-weight:500;letter-spacing:-.01em;max-width:32em}
-.kept{display:flex;flex-direction:column;gap:10px;max-width:36em;color:var(--ink2l)}
-.kept li{padding-left:1.2em;text-indent:-1.2em}
-.kept li::before{content:"·";display:inline-block;width:1.2em;text-indent:0}
-
-.turn{--pad:clamp(1.25rem,4.5vw,4rem);margin-inline:calc(-1 * var(--pad));padding:4rem var(--pad);background:var(--navy);color:var(--cream)}
-.turn .slot{padding-block:0}
-.g-edge .turn .slot > .mono.lbl{color:var(--powder)}
-.g-edge .turn .held{border-color:rgba(230,226,216,.32);color:var(--ink2n)}
-.turn .beats{display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
-.beat{font-size:clamp(22px,1.5vw + 14px,34px);font-weight:500;line-height:1.3;letter-spacing:-.018em;max-width:26em;text-wrap:balance}
-.beat.b2{color:var(--ink2n)}
-.m3{position:relative;height:150px;display:flex;align-items:center;margin-block:clamp(24px,4vw,56px)}
-.m3 .segs{display:flex;gap:14px;width:100%}
-.m3 .segs i{flex:1;height:14px;background:var(--pink);will-change:transform,opacity}
-.m3 .band{position:absolute;left:0;right:0;top:50%;height:14px;margin-top:-7px;background:var(--teal);opacity:0}
-.payoff{font-size:clamp(32px,4.2vw,60px);font-weight:560;line-height:1.08;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
-.turn .diagram{margin-top:clamp(64px,8vw,112px)}
-
-.endnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;padding-block:clamp(56px,7vw,96px) 0}
-.endnav .back{font-size:clamp(22px,1.2vw + 16px,32px);font-weight:600;letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid var(--yellow)}
-.endnav .next{text-align:right;color:var(--ink2n);opacity:.8}
-.endnav .next b{display:block;font-size:clamp(20px,1vw + 14px,26px);font-weight:500;color:var(--ink2n);letter-spacing:-.015em}
-.endnav .next .mono{font-size:11px;margin-top:6px}
-.endnav a.next{text-decoration:none;opacity:1}
-.endnav a.next b{color:var(--cream)}
-a.next b{color:var(--cream);display:inline-block;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
-a.next:hover b,a.next:focus-visible b{background-size:100% 2px}
-.nav a[aria-current="page"]{border-bottom-color:currentColor}
-.fig.col{max-width:36em}
-.slot .body b{font-weight:600}
-.pair.quad{grid-template-columns:repeat(auto-fit,minmax(max(min(100%,11rem),calc((100% - 96px) / 4)),1fr))}
-.rdl{margin:0;display:flex;flex-direction:column;gap:clamp(20px,2.6vw,32px);max-width:40em}
-.rdl dt{font-weight:600;line-height:1.4}
-.rdl dt .mono{display:block;font-weight:400;margin-top:4px;color:var(--ink2l);text-transform:none;letter-spacing:.02em;font-size:13px}
-.rdl dd{margin:6px 0 0}
-.rdl dd .kept{color:inherit;gap:6px}
-.cs-head .r-title{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(20px,0.8vw + 16px,26px);font-weight:500;letter-spacing:-.01em;max-width:32em}
-.cs-head .r-contact{margin-top:14px;color:var(--ink2n);text-transform:none;letter-spacing:.02em}
-.cs-head .r-contact a{text-underline-offset:4px}
-.cs-head .progress{color:var(--yellow);margin-top:clamp(20px,2.4vw,32px)}
-.record{display:flex;flex-direction:column;gap:14px;max-width:36em}
-.record-label{color:var(--ink2n)}
-.g-edge .record-label{color:var(--ink2l)}
-.g-navy .kept{color:var(--ink2n)}
-
-#m1{position:fixed;left:0;right:0;top:0;height:6px;z-index:50;display:flex;flex-direction:column;pointer-events:none}
-#m1 i{flex:1;display:block}
-
-@media (max-width:1023px){
-  .chips{display:flex}
-}
-@media (max-width:899px){
-  .studies{grid-template-columns:minmax(0,1fr);row-gap:56px}
-}
-@media (min-width:768px){ .weave .whead span{display:inline} }
-@media (max-width:719px){
-  .slot{grid-template-columns:1fr}
-  .slot > .mono{padding-top:0}
-  .endnav .next{text-align:left}
-  .held{min-height:0}
-}
-::view-transition-group(study-title){animation-duration:620ms;animation-timing-function:var(--ease)}
-::view-transition-image-pair(study-title){overflow:clip}
-::view-transition-old(study-title),::view-transition-new(study-title){width:100%;height:100%;object-fit:none;object-position:0 0}
-::view-transition-old(study-title){animation-duration:220ms}
-::view-transition-new(study-title){animation-duration:620ms;animation-timing-function:var(--ease)}
-::view-transition-old(root){animation:180ms ease-in both vt-out}
-::view-transition-new(root){animation:300ms ease-out 200ms both vt-in}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
-}
-
-body{background:var(--cream);color:var(--navy)}
+/* header */
 .top{background:var(--cream);color:var(--navy)}
-.top .nav{padding-block:22px 18px}
-.top .nav .off{color:var(--ink2l);opacity:.5;cursor:not-allowed}
-.top .line{padding-bottom:22px;font-size:clamp(17px,0.5vw + 14px,20px);font-weight:500;letter-spacing:-.01em;color:var(--navy)}
+.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2) var(--s-5);padding-block:var(--s-4) var(--s-3)}
+.top .brand{display:block;font-size:var(--fs-4);font-weight:var(--w-bold);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);text-decoration:none}
+.top .line{font-size:var(--fs-4);font-weight:var(--w-reg);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);padding:0!important}
+.top .line.sub{margin-top:var(--s-2);font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
+.top .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);color:var(--navy)}
+.top .reach a{text-decoration:underline;text-decoration-thickness:1px}
 
-.cards{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+/* bands */
+main{min-height:100vh;display:flex;flex-direction:column}
+.cards{display:flex;flex-direction:column;flex:1;margin:0;padding:0}
+.cards > .acc:last-child{flex:1}
 .acc{--i:0;background:var(--bg);color:var(--fg)}
-.card{
-  display:block;position:relative;text-decoration:none;color:inherit;
-  min-height:clamp(96px,12.5vh,168px);
-}
+.card{display:block;position:relative;text-decoration:none;color:inherit}
 a.card{cursor:pointer}
 a.card:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
-.card .in{
-  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;
-  gap:10px clamp(24px,4vw,64px);align-items:end;
-  padding-block:clamp(16px,2vh,24px);min-height:inherit;
-}
-.card .lead{display:flex;flex-direction:column;gap:8px;min-width:0}
-.card .num{opacity:1}
-.card .title{font-size:clamp(17px,2.1vw,30px);font-weight:560;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-.card .title span{display:inline;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .32s var(--ease)}
-a.card:hover .title span,a.card:focus-visible .title span{background-size:100% 2px}
-.acc.open .card .title span{background-size:100% 2px}
-.card .title .arr{font-weight:400;margin-left:.2em;background:none;font-style:normal;display:inline-block;transition:transform .32s var(--ease)}
+.card .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-1) var(--s-4);align-items:center;padding-block:var(--s-3)}
+.card .lead{display:flex;flex-direction:column;gap:var(--s-1);min-width:0}
+.card .title{font-size:var(--fs-5);font-weight:var(--w-bold);letter-spacing:var(--track-display);line-height:var(--lh-display);text-wrap:balance}
+.card .title span{background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .32s var(--ease)}
+a.card:hover .title span,a.card:focus-visible .title span{background-size:100% 3px}
+.card .title .arr{font-weight:var(--w-reg);margin-left:.15em;font-style:normal;display:inline-block;transition:transform .32s var(--ease)}
 .acc.open .card .title .arr{transform:rotate(90deg)}
-.card .ctx{opacity:1;padding-bottom:.3em;min-width:0}
-.card .fig{font-size:clamp(28px,2.6vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;padding-bottom:.06em}
-.card .fig small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;opacity:.8;margin-bottom:8px}
-.card.about .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.card.about .mail{font-size:clamp(22px,2vw + 10px,36px);font-weight:500;letter-spacing:-.02em;line-height:1.15;word-break:break-word;text-decoration:none;border-bottom:2px solid currentColor;user-select:all}
-.card.about .row{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:17px;margin-top:10px}
-.card.about .row a{text-underline-offset:4px}
-.card.about .desc{font-size:clamp(17px,0.3vw + 15.5px,19px);line-height:1.5;max-width:30em;text-wrap:pretty}
+.card .side{display:flex;align-items:center;gap:var(--s-3)}
+.card .when{white-space:nowrap}
+.card .thumb{display:block;width:clamp(160px,18vw,280px);aspect-ratio:16/9;overflow:hidden;background:var(--edge);box-shadow:0 0 0 1px color-mix(in srgb,currentColor 25%,transparent)}
+.card .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 0)}
+.acc.open .card .thumb{display:none}
+.card.about .in{grid-template-columns:minmax(0,1fr) auto}
+.acc:not([data-study]) .card{min-height:clamp(88px,11vh,140px)}
 
-.panel{background:var(--edge);color:var(--navy)}
+/* open study: band head */
+.panel{background:var(--navy);color:var(--cream)}
 .g-band{background:var(--bg);color:var(--fg)}
-.g-band .cs-head{padding-block:clamp(8px,1.5vw,20px) clamp(24px,3vw,40px)}
-.g-band .cs-head .thesis{margin-top:0}
-.g-band .cs-head .progress{color:inherit;opacity:.8;margin-top:0}
-.g-band .slot > .mono{color:inherit;opacity:1}
-.g-band .slot + .slot{border-top-color:color-mix(in srgb,currentColor 24%,transparent)}
-.g-band .metric .fig{color:inherit}
-.g-band .metric .cover{color:inherit;opacity:.9}
-.g-band .metric .mrule{background:currentColor}
-.g-band .slot .body > p.sub{opacity:.8}
-.g-band :focus-visible{outline-color:currentColor}
-.g-edge .endnav{padding-block:clamp(48px,6vw,80px) clamp(56px,7vw,96px)}
-.g-edge .endnav .back{border-bottom-color:var(--pink)}
-.g-edge .endnav .next,.g-edge .endnav .next b,.g-edge a.next b{color:var(--navy)}
-.g-edge .endnav .next{opacity:.85}
-.g-edge .endnav a.next{opacity:1}
+.g-band .cs-head{padding-block:0 var(--s-5)}
+.thesis{font-size:var(--fs-4);font-weight:var(--w-reg);line-height:var(--lh-lead);letter-spacing:var(--track-lead);max-width:26em;text-wrap:balance}
+.g-band .sum:empty{display:none}
 
-.panel .thesis,.panel .beat,.panel .beat.b2,.panel .payoff,.panel .takeaway,
-.panel .slot .body > p,.panel .slot .body > p.sub,.panel .metric .cover,.panel .turn .asks,.panel .after-payoff p,
-.panel .kept,.panel .fig figcaption,.panel .slot .body b{font-weight:400;color:inherit;opacity:1}
-.panel .fig figcaption{opacity:.72}
+/* frames */
+.g-navy{background:var(--navy);color:var(--cream)}
+.study-body > .wrap{padding-top:var(--s-5)}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s-3) var(--s-4);padding-block:var(--s-5)}
+.slot + .slot,.sumrow + .slot,.slot + .sumrow{border-top:1px solid rgba(230,226,216,.16)}
+.slot > .mono{padding-top:.5em;color:var(--ink2n)}
+.slot .body{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+.slot .body > p{max-width:var(--measure)}
+.slot > .figs{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s-4);margin-top:var(--s-2)}
+.frame.lead{padding-top:0}
 
-.panel .turn{padding-block:2rem}
-.panel .turn .beats{gap:clamp(14px,2vw,24px)}
-.panel .m3{height:70px;margin-block:clamp(12px,2vw,28px)}
-.panel .turn .after-payoff{margin-top:clamp(14px,2vw,22px);gap:12px}
-.panel .turn .diagram{margin-top:clamp(32px,4vw,56px)}
-.panel .payoff{font-size:clamp(26px,3vw,44px)}
+/* where / role / what changed: one strip */
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3) var(--s-4);padding-block:var(--s-4)}
+.sumrow > div{display:flex;flex-direction:column;gap:var(--s-1)}
+.sumrow .mono{color:var(--ink2n)}
+.sumrow p:not(.mono){font-size:var(--fs-2);line-height:1.55;max-width:28em}
 
+/* figures */
+.fig{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}
+/* figure widths snap to the grid: full, 2/3, 1/2 of the content width */
+.figs > .fig.w23{width:calc((100% - 2 * var(--s-3)) * 2 / 3 + var(--s-3))}
+.figs > .fig.w12{width:calc((100% - var(--s-3)) / 2)}
+.fig a{display:block;line-height:0}
+.fig img{display:block;width:100%;height:auto}
+.fig.shot img{background:#fff;box-shadow:0 0 0 1px rgba(230,226,216,.22)}
+.fig figcaption{font-size:var(--fs-2);line-height:1.5;color:var(--ink2n);max-width:40em;text-wrap:pretty}
+.fig.dia .imgpanel{background:var(--cream);padding:var(--s-4) var(--s-3)}
+.fig.dia svg{display:block;width:100%;height:auto}
+.fig .pv{display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,12vw,150px);gap:var(--s-2);align-items:start}
+.fig .ctx{display:flex;flex-direction:column;gap:6px}
+.fig.proof .ctx .mono,.fig .ctx .mono{color:var(--ink2n)}
+.fig .ctx img{opacity:.85;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.jrow{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:var(--s-3);align-items:start}
+.jrow.flow{display:flex}
+.jrow.flow > *{flex:var(--a) 1 2px}
+.photos .jrow{gap:var(--s-2)}
+
+/* review flags (preview only; launch build refuses while any remain) */
+.rflags{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* flags are never rendered; kept for old markup */
+.rflag,.flag{display:none;align-self:flex-start;max-width:40em;background:var(--yellow);color:var(--navy);padding:6px 10px;font-family:var(--mono);font-size:12px;line-height:1.45}
+
+/* end nav */
+.endnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s-3) var(--s-5);padding-block:var(--s-5) var(--s-6)}
+.endnav .back{font-size:var(--fs-4);font-weight:var(--w-bold);letter-spacing:var(--track-lead);text-decoration:none;border-bottom:3px solid var(--bg)}
+.endnav .next{text-align:right;text-decoration:none}
+.endnav .next b{display:inline-block;font-size:var(--fs-4);font-weight:var(--w-reg);letter-spacing:var(--track-lead);background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+.endnav .next:hover b,.endnav .next:focus-visible b{background-size:100% 2px}
+.endnav .next .mono{margin-top:6px;color:var(--ink2n)}
+
+/* motion: one moment per route, all of it off under reduced motion */
+#m1{position:fixed;left:0;right:0;top:0;height:6px;z-index:50;display:flex;flex-direction:column;pointer-events:none}
+#m1 i{flex:1;display:block}
 .motion .cards.armed .acc{clip-path:inset(0 0 100% 0)}
 .motion .cards.armed .card .in{opacity:0;transform:translateY(10px)}
 .motion .cards.build .acc{animation:card-in 560ms var(--ease) both;animation-delay:calc(140ms + var(--i) * 170ms)}
 .motion .cards.build .card .in{animation:type-in 420ms ease-out both;animation-delay:calc(440ms + var(--i) * 170ms)}
 @keyframes card-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes type-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media (max-width:899px){
-  .card .in,.card.about .in{grid-template-columns:minmax(0,1fr);align-items:start;padding-block:22px 24px;gap:10px}
-  .card .ctx{padding-bottom:0}
-  .card .fig{font-size:clamp(26px,6vw,36px);padding-top:2px}
-  .card{min-height:0}
+  .top .head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .card .thumb{display:none}
+  .sumrow{grid-template-columns:minmax(0,1fr)}
 }
-
-.g-band .sum .slot{padding-block:clamp(14px,1.8vw,22px)}
-.g-band .sum{padding-bottom:clamp(20px,3vw,40px)}
-.g-band .sum:empty{display:none}
-.g-band .cs-head .note{margin-top:10px}
-.dec{display:flex;flex-direction:column;gap:6px;max-width:36em}
-.dec h3{font-size:inherit;font-weight:600;line-height:1.4;letter-spacing:-.005em}
-.slot .body > .note{max-width:36em}
-.turn .diagram .held-row{max-width:36em}
-.card.about .row{align-self:end;margin-top:0;padding-bottom:.3em}
-.acc:not([data-study]) .card{min-height:clamp(88px,11vh,140px)}
-
-.top .head{display:grid;grid-template-columns:minmax(0,700fr) minmax(0,476fr);align-items:center;gap:10px 0;padding-block:22px}
-.top .brand{display:block;font-size:30px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--pink);text-decoration:none}
-.top .line{padding:0;font-size:20px;font-weight:500;line-height:1.6;letter-spacing:-.01em;color:var(--navy)}
-.top .reach{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:12px;opacity:.75}
-.top .reach a{text-decoration:underline;text-underline-offset:3px;user-select:all}
-@media (min-width:900px){
-  .card .in{align-content:start;padding-block:18px}
-  .acc.mid .card .in{align-content:center}
+@media (max-width:719px){
+  .figs > .fig.w23,.figs > .fig.w12{width:100%}
+  .slot{grid-template-columns:minmax(0,1fr)}
+  .slot > .mono{padding-top:0}
+  .jrow{grid-template-columns:minmax(0,1fr)}
+  .jrow.flow{flex-direction:column}
+  .jrow.flow > *{flex:none}
+  .fig .pv{grid-template-columns:minmax(0,1fr)}
+  .fig .ctx{display:none}
+  .endnav .next{text-align:left}
+  .card .in{grid-template-columns:minmax(0,1fr);align-items:start}
 }
+.card .thumb.svg{background:var(--cream);padding:8px}
+.card .thumb.svg svg{display:block;width:100%;height:100%}
+
+/* ---- round 2 (quality bar) ---- */
+.fig img{margin-inline:0}
+.pimg{position:relative;line-height:0}
+.tag{position:absolute;left:0;top:0;z-index:1;background:var(--yellow);color:var(--navy);font-family:var(--mono);font-size:var(--fs-1);line-height:1;letter-spacing:var(--track-mono);text-transform:uppercase;padding:6px 8px}
+.figs{gap:var(--s-5)!important}
+.fig figcaption{margin-top:4px}
+
+/* lead figure in the band */
+.cs-head .hero{margin-top:var(--s-4)}
+.cs-head .hero figcaption{color:inherit}
+.g-band .fig.shot img{box-shadow:0 0 0 1px color-mix(in srgb,currentColor 30%,transparent)}
+
+/* photo grid: one row height, captions on one line, room before the next row */
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5) var(--s-2)}
+.photos .fig img{aspect-ratio:3/2;object-fit:cover;max-width:none!important}
+
+/* split: text left, figure right, no empty column */
+.slot.split{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1.5fr)}
+.slot.split > .figs{grid-column:auto;margin-top:0}
+.slot.split .body > p{max-width:none}
+
+/* peak: the frame that gets the most room */
+.slot.peak{padding-block:var(--s-6)}
+
+/* rows: one height, captions start together */
+.jrow{align-items:start}
+
+/* html diagrams: site type, cream panel, restack on narrow screens */
+.dgwrap{background:var(--cream);color:var(--navy);padding:var(--s-4) var(--s-3)}
+.dg{margin:0;padding:0;list-style:none;font-size:var(--fs-3);line-height:1.4}
+.dg b{font-weight:var(--w-bold)}
+.dg-k{display:block;font-family:var(--mono);font-size:var(--fs-1);letter-spacing:var(--track-mono);text-transform:uppercase;color:var(--ink2l);margin-bottom:6px}
+.dg-box{border:2px solid var(--navy);padding:var(--s-2) var(--s-3)}
+.dg-box.dash{border-style:dashed}
+.dg-box.fill,.dg-side.fill{background:var(--navy);color:var(--cream)}
+.dg-box.fill .dg-k,.dg-side.fill .dg-k{color:var(--ink2n)}
+.dg-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-3);counter-reset:none}
+.dg-chain > li{position:relative}
+.dg-chain > li + li::before{content:"→";position:absolute;left:calc(-1 * var(--s-3));top:50%;width:var(--s-3);text-align:center;transform:translateY(-50%);font-size:var(--fs-3);color:var(--navy)}
+.dg-note{margin-top:var(--s-3);font-size:var(--fs-2)}
+.dg-note .dg-k{display:inline;margin-right:8px}
+.dg-table{display:grid;gap:0}
+.dg-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:var(--s-3);padding-block:var(--s-2);border-top:1px solid rgba(28,37,56,.25)}
+.dg-row.dg-head{border-top:0;padding-top:0}
+.dg-row.dg-head .dg-k{margin:0}
+.dg-ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s-3);align-items:stretch}
+.dg-side{border:2px solid var(--navy);padding:var(--s-3)}
+.dg-side p{font-size:var(--fs-2);margin-top:var(--s-2)}
+.dg-big{display:block;font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead);margin-bottom:var(--s-2)}
+.dg-arrow{align-self:center;font-size:var(--fs-4)}
+.dg-grid12{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dg-grid12 i{display:block;aspect-ratio:4/3;border:2px solid var(--navy)}
+.dg-grid12 i.dash{border-style:dashed}
+.dg-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.dg-grid4 li{background:var(--green);color:var(--cream);font-weight:var(--w-bold);font-size:var(--fs-2);padding:var(--s-2)}
+.dg-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-2)}
+.dg-list li::before{content:"✓ ";font-weight:var(--w-bold)}
+.dg-time{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:var(--s-2);border-top:4px solid var(--navy);padding-top:var(--s-2)}
+.dg-time li{display:flex;flex-direction:column;font-size:var(--fs-2);line-height:1.35}
+.dg-venn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.dg-venn > div{padding:var(--s-3);display:flex;flex-direction:column;gap:6px;font-size:var(--fs-3)}
+.dg-venn .v-l{border:2px solid var(--navy);border-right:0;border-radius:999px 0 0 999px;padding-left:var(--s-5)}
+.dg-venn .v-m{background:var(--navy);color:var(--cream);font-weight:var(--w-bold)}
+.dg-venn .v-m .dg-k{color:var(--ink2n)}
+.dg-venn .v-r{border:2px solid var(--navy);border-left:0;border-radius:0 999px 999px 0;padding-right:var(--s-5);font-weight:var(--w-bold)}
+.dg-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+.dg-hub .t{border:2px solid var(--navy);padding:var(--s-2);font-weight:var(--w-bold);display:flex;flex-direction:column;gap:4px}
+.dg-hub .t small{font-weight:var(--w-reg);font-size:var(--fs-2)}
+.dg-hub .hub{grid-column:1 / -1;order:0;background:var(--navy);color:var(--cream);padding:var(--s-3)}
+.dg-hub .hub .dg-k{color:var(--ink2n)}
+.dg-hub .t:nth-child(-n+3){order:-1}
+.dg-hub .t:nth-child(n+5){order:1}
+.dg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+.dg-cards > div{border:2px solid var(--navy);padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-1);font-size:var(--fs-2)}
+
+/* home thumbnails: text thumb */
+.card .thumb.txt{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--s-2) var(--s-3);background:var(--cream);color:var(--navy)}
+.card .thumb.txt b{font-size:var(--fs-4);line-height:1.1;letter-spacing:var(--track-lead)}
+.card .thumb.txt .mono{color:var(--ink2l)}
+
 @media (max-width:899px){
-  .top .head{grid-template-columns:minmax(0,1fr)}
-  .top .brand{font-size:24px}
-  .top .line{font-size:17px}
-  .top .reach{margin-top:6px}
+  .slot.split{grid-template-columns:minmax(0,1fr)}
+  .slot.split > .figs{grid-column:1 / -1}
 }
-.panel{background:var(--navy);color:var(--cream)}
-.panel .turn{--pad:0px;margin-inline:0;padding:clamp(40px,5.5vw,72px) 0;background:none}
-.turn + .slot{border-top:1px solid rgba(230,226,216,.14)}
-.m3 .segs i,.m3 .band{background:var(--bg)}
-.g-navy .endnav{padding-block:clamp(48px,6vw,80px) clamp(56px,7vw,96px)}
-.g-navy .endnav .back{border-bottom-color:var(--bg)}
-main{min-height:100vh;display:flex;flex-direction:column}
-.cards{flex:1}
-.cards > .acc:last-child{flex:1}
+@media (max-width:719px){
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dg-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .dg-row.dg-head{display:none}
+  .dg-ba{grid-template-columns:minmax(0,1fr)}
+  .dg-arrow{transform:rotate(90deg);justify-self:center}
+  .dg-time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s-3)}
+  .dg-venn{grid-template-columns:minmax(0,1fr)}
+  .dg-venn .v-l,.dg-venn .v-r{border:2px solid var(--navy);border-radius:0;padding:var(--s-3)}
+  .dg-hub,.dg-cards{grid-template-columns:minmax(0,1fr)}
+  .dg-chain > li + li::before{content:"↓";left:50%;top:calc(-1 * var(--s-3));transform:translateX(-50%)}
+  .fig .pv{grid-template-columns:minmax(0,1fr)}
+  .fig .ctx{display:none}
+}
 
-.card.st .when{opacity:1}
-@media (min-width:900px){ .card.st .in{grid-template-columns:minmax(0,1fr) auto;align-items:start;align-content:center} }
-.blk-col{max-width:36em}
-.slot > .blk-col{grid-column:2}
-.slot > .blk-full{grid-column:1 / -1}
-.slot > .blk-col,.slot > .blk-full{margin-top:calc(clamp(24px,3vw,36px) - 18px)}
-.imgpanel{background:var(--cream);padding:clamp(14px,2vw,28px)}
-.fig .imgpanel img{border:0}
-.board .stack{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)}
-.photos{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)}
-.jrow{display:flex;align-items:flex-start;gap:clamp(20px,2.4vw,32px)}
-.jrow > *{flex:var(--a) 1 2px;min-width:0}
+/* round 2: no stranded last words in body and captions */
+.slot .body p,figcaption{text-wrap:pretty}
+@media (max-width:719px){.dg-grid4 li{overflow-wrap:anywhere;hyphens:auto}}
+@media (max-width:480px){.dg-grid4{grid-template-columns:minmax(0,1fr)}}
+/* round 2: tag sits as a tab on the top edge, never over the screenshot */
+.tag{position:static;display:block;width:max-content}
+/* round 2: A1, lead frame sits closer to the band */
+.slot.lead{padding-top:var(--s-4)}
+.slot.lead > .figs{margin-top:0}
+
+/* ---- round 3 (v14) ---- */
+/* originals shown whole at thumbnail size */
+.fig .ctx img{aspect-ratio:auto;object-fit:contain;height:auto}
+/* hero: 3-photo strip */
+.strip3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+.strip3 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;max-width:none!important}
+/* hero: marked region on a real screen */
+.pimg.mk{position:relative;width:fit-content;max-width:100%}
+.pimg.mk img{display:block;width:100%;height:auto}
+.mark{position:absolute;outline:4px solid var(--yellow);outline-offset:2px;pointer-events:none}
+.cs-head .hero .pimg.mk{background:var(--edge)}
+/* several crops of one image, one caption */
+.crow{display:flex;gap:var(--s-3);align-items:flex-start}
+.crow > .pimg{flex:var(--a) 1 0;min-width:0}
+.crow img{display:block;width:100%;height:auto}
+/* diagram treatments by job */
+.dgwrap.strip{background:none;color:var(--cream);padding:0}
+.dgwrap.strip .dg-time{border-top-color:var(--yellow)}
+.dgwrap.strip .dg-k{color:var(--yellow)}
+.dgwrap.row{background:none;padding:0}
+.dgwrap.row .dg-chain{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dgwrap.row .dg-box{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.dgwrap.row .dg-box.dash{background:none;color:var(--cream);border-color:var(--cream)}
+.dgwrap.row .dg-box.dash .dg-k{color:var(--ink2n)}
+.dgwrap.row .dg-box.fill{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.dgwrap.row .dg-box.fill .dg-k{color:var(--navy)}
+.dgwrap.row .dg-chain > li + li::before{color:var(--cream)}
+.dgwrap.half .dg-ba{grid-template-columns:minmax(0,1fr)}
+.dgwrap.half .dg-arrow{transform:rotate(90deg);justify-self:center}
 @media (max-width:719px){
-  .blk-col{max-width:none}
-  .slot > .blk-col{grid-column:1 / -1}
-  .jrow{flex-direction:column}
-  .jrow > *{flex:none;width:100%}
+  .crow{flex-direction:column}
+  .crow > .pimg{flex:none;width:100%}
+  .dgwrap.row .dg-chain{grid-template-columns:minmax(0,1fr)}
+  .dg-row > [data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:var(--fs-1);letter-spacing:var(--track-mono);text-transform:uppercase;color:var(--ink2l);margin:6px 0 2px}
+  .strip3{gap:6px}
+  /* home thumbnails show on phones, as a strip under the title */
+  .acc:not(.open) .card .thumb{display:block;width:100%;aspect-ratio:3/1;margin-top:var(--s-2)}
+  .card .side{flex-wrap:wrap}
 }
-.blk-col.blk-half{max-width:18em}
+/* proof beside its full screen, no gap between them */
+@media (min-width:720px){.fig .pv{display:flex;gap:var(--s-3)}.fig .pv > .pimg{flex:0 1 auto;min-width:0}.fig .pv > .ctx{flex:0 0 clamp(88px,12vw,150px)}}
+@media (max-width:719px){.thesis{text-wrap:pretty}}
+@media (max-width:719px){.acc:not(.open) .card .thumb.txt{display:flex;aspect-ratio:auto}}
+
+/* ---- round 4 (v15) ---- */
+/* proof crops sit on a mat that fills their column, so rows close at the content edge and pairs get equal frames */
+.fig.proof .pimg{position:relative;display:flex;justify-content:center;align-items:center;background:var(--edge);padding:var(--s-5) var(--s-3) var(--s-3);flex:1 1 auto!important;min-width:0}
+.fig.proof .pimg .tag{position:absolute;left:0;top:0}
+.fig.proof .pimg a{display:block;line-height:0}
+.fig.proof .pimg img{display:block;width:100%;height:auto}
+.fig .pv > .dgwrap{flex:1 1 auto;min-width:0}
+.jrow > .fig.proof{display:flex;flex-direction:column}
+.jrow > .fig.proof .pimg{flex:1 1 auto}
+/* hero mark: one for the desktop crop, one for the phone crop */
+.mark.m{display:none}
 @media (max-width:719px){
-  .blk-col.blk-half{max-width:none}
+  .pimg.mk:has(.mark.m) .mark:not(.m){display:none}
+  .mark.m{display:block}
+  .acc:not(.open) .card .thumb{aspect-ratio:16/9}
 }
+/* no stranded last word anywhere */
+p,figcaption,li,.dg b,.dg span{text-wrap:pretty}
+.slot.split .fig .pv{flex-direction:column;align-items:stretch}
+.slot.split .fig .pv > .ctx{flex:none;width:clamp(88px,12vw,150px)}
+/* a figure that sits under its own text column */
+.figs > .fig.wtext{margin-left:calc((100% - var(--s-4)) / 4 + var(--s-4));width:calc(100% - (100% - var(--s-4)) / 4 - var(--s-4))}
+@media (max-width:719px){.figs > .fig.wtext{margin-left:0;width:100%}}
+/* v16: pairs share one height, so crops of one screen keep one scale */
+.jrow.flow.pair{gap:var(--s-3);align-items:stretch}
+.jrow.flow.pair > .fig.proof .pimg{padding:var(--s-5) var(--s-2) var(--s-2)}
+@media (max-width:719px){
+  .rw .dg-arrow{transform:none;display:flex;align-items:center;gap:var(--s-2)}
+  .rw .dg-arrow .ar{display:inline-block;transform:rotate(90deg)}
+}
+/* v17: before/after on equal mats at one scale */
+.jrow.pair.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);align-items:stretch}
+.jrow.pair.same > .fig{display:flex;flex-direction:column}
+.jrow.pair.same > .fig .pimg{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:var(--s-5) var(--s-2) var(--s-2)}
+.jrow.pair.same > .fig .pimg > a{display:block;width:calc(var(--sw,1)*100%)}
+.jrow.pair.same > .fig .pimg img{width:100%;height:auto}
+@media (max-width:719px){
+  .jrow.pair.same{grid-template-columns:minmax(0,1fr)}
+  .jrow.pair.same > .fig .pimg > a{width:100%}
+}
+@media (max-width:719px){
+  /* v17: the two intranet editor crops get the full column on phones */
+  .fig.proof .pimg:has(img[src*="crops/intranet-navigation-editor"]),
+  .fig.proof .pimg:has(img[src*="crops/intranet-color-contrast"]){padding:var(--s-5) 0 var(--s-2)}
+}
+
+/* ---- 2026-12-19, Tyler's comment: lighter open state, header without photos ---- */
+/* open band: no underline; the arrow turns down and the band's small lines step back */
+.acc.open .card .title span,.acc.open a.card:hover .title span{background-size:0 3px}
+/* (v18: band labels stay full strength for contrast) */
+.acc.open a.card:hover .title .arr{transform:rotate(90deg) translateX(-3px)}
+/* band head: the line under the title, then where / role / what changed, in the band's own colors */
+.g-band .cs-head{padding-block:var(--s-1) var(--s-5)}
+.g-band .sumrow{margin-top:var(--s-4);padding-block:var(--s-3) 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.g-band .sumrow .mono{color:inherit;opacity:.75}
+.g-band .sumrow p:not(.mono){color:inherit}
+.g-band .cs-head .hero{margin-top:var(--s-5)}
+
+/* ---- v18 (2026-12-19, Tyler's comments) ---- */
+/* the arrow: a small, light cue instead of a second headline; gone once the study is open */
+.card .title .arr{font-size:.42em;font-weight:var(--w-reg);vertical-align:.5em;margin-left:.45em;opacity:.55;transition:transform .32s var(--ease),opacity .32s var(--ease)}
+a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:translateX(4px)}
+.acc.open .card .title .arr,.acc.open a.card:hover .title .arr{display:none}
+/* image groups: one sheet on one ground, tight gutters, labels sit on the photos */
+.photos{background:var(--edge);padding:var(--s-2);gap:4px}
+.photos > .fig{position:relative;margin:0}
+.photos > .fig .pimg{background:none;padding:0}
+.photos > .fig figcaption{margin:6px 0 0;color:var(--navy);font-family:var(--mono);font-size:var(--fs-1);line-height:1.4;letter-spacing:var(--track-mono);text-transform:uppercase}
+.photos{row-gap:var(--s-2)}
+.fig.crops .crow{background:var(--edge);padding:var(--s-3);gap:var(--s-2)}
+@media (max-width:719px){
+  .photos{padding:4px}
+  .fig.crops .crow{padding:var(--s-2)}
+}
+/* captions: small and tight to their image (Tyler: "much smaller and closer") */
+.fig figcaption{font-size:var(--fs-1);line-height:1.45;margin-top:8px;max-width:48em}
+.fig{gap:0}
+.fig > figcaption{margin-top:8px}
+.photos > .fig > figcaption{margin-top:6px}
+
+/* ---- v19 (2026-12-19, Tyler: "more color play in the project expands, subtle, consistent patterns") ----
+   One rule for all four studies: the band's own color carries down into the study as an accent. */
+.acc[data-study]:not([data-study="about"]) .study-body{
+  --tint:color-mix(in srgb,var(--bg) 55%,var(--cream));
+  --rule:color-mix(in srgb,var(--bg) 60%,transparent);
+  --mat:color-mix(in srgb,var(--bg) 9%,var(--edge));
+}
+/* frame labels take a light tint of the band color, with a short band-color tick above */
+.study-body .slot > h2.mono{color:var(--tint);position:relative}
+.study-body .slot > h2.mono::before{content:"";display:block;width:24px;height:3px;background:var(--bg);margin-bottom:12px}
+/* dividers between frames in the band color */
+.study-body .slot + .slot,.study-body .sumrow + .slot,.study-body .slot + .sumrow{border-top-color:var(--rule)}
+/* mats and sheets pick up a trace of the band color */
+.study-body .fig.proof .pimg,.study-body .photos,.study-body .fig.crops .crow{background:var(--mat)}
+/* Before / After / Chosen tags in the band's own colors */
+.study-body .tag{background:var(--bg);color:var(--fg)}
+/* the turn: its frame sits on a deeper wash of the band color */
+.study-body .slot.peak{background:color-mix(in srgb,var(--bg) 12%,var(--navy));box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 12%,var(--navy));clip-path:inset(0 -100vmax)}
+/* when the turn is also the lead frame, its wash meets the band with no navy strip between */
+.study-body > .wrap:has(> .slot.lead.peak:first-child){padding-top:0}
+/* v20: each band gets a wash that keeps its hue (yellow into navy went grey) */
+.acc[data-study] .study-body{--wash:color-mix(in srgb,var(--bg) 12%,var(--navy))}
+.acc[data-study="amazonbusiness"] .study-body{--wash:#3e321c}
+.acc[data-study="presshall"] .study-body,.acc[data-study="waypost"] .study-body{--wash:color-mix(in srgb,var(--bg) 25%,var(--navy))}
+.study-body .slot.peak{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash)}
+.study-body .slot.peak > h2.mono{color:color-mix(in srgb,var(--bg) 40%,var(--cream))}
+
+/* ==== v21 (2026-12-19): type, space and balance standards, sections H, I, J ==== */
+/* H2, I3: body line height 1.48; content area 1296px at 1440 (72px margins) */
+:root{--lh-body:1.48;--max:1440px;--gut:clamp(20px,5vw,80px)}
+/* H3: paragraphs one line apart, about 0.8 of a body line */
+.slot .body{gap:24px}
+/* H5: one set of styles. Title, thesis (32), body (20), body bold, small (16), small bold, caption (13 sans), label (13 mono). */
+.g-band .sumrow p:not(.mono),.sumrow p:not(.mono){font-size:var(--fs-3);line-height:var(--lh-body)}
+.dg,.dg li,.dg p,.dg b,.dg span:not(.dg-k),.dg-time li,.dg-venn > div,.dg-list,.dg-cards > div,.dg-side p,.dg-note,.dg-grid4 li,.dg-hub .t small{line-height:var(--lh-body)}
+.dg-big,.dg-arrow{font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead);font-weight:var(--w-reg)}
+/* H10: one label style everywhere: 13px mono, uppercase, .06em, regular, line height 1.45 */
+.mono,.dg-k,.tag,.dg-row > [data-l]::before,.photos > .fig figcaption{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;letter-spacing:var(--track-mono);text-transform:uppercase;font-weight:var(--w-reg)}
+.dg-k b,.dg-k strong{font-weight:var(--w-reg)}
+.tag{padding:4px 8px}
+/* H10: on the page color every label is the study's tint */
+.study-body .mono,.study-body .slot > h2.mono,.study-body .dgwrap.strip .dg-k,.study-body .fig .ctx .mono{color:var(--tint)}
+/* I5, J5: screenshots sit straight on the page: no white backing, no hairline border */
+.fig.shot img{background:none;box-shadow:none}
+/* I1, I5, J2: no tinted sections; the turn keeps its extra space but sits on the page color */
+.study-body .slot.peak{background:none;box-shadow:none;clip-path:none}
+.study-body .slot.peak > h2.mono{color:var(--tint)}
+.study-body > .wrap:has(> .slot.lead.peak:first-child){padding-top:var(--s-5)}
+.study-body .dg-box.fill .dg-k,.study-body .dg-side.fill .dg-k,.study-body .dg-venn .v-m .dg-k,.study-body .dg-hub .hub .dg-k,.study-body .dgwrap.row .dg-box.dash .dg-k{color:var(--tint)}
+/* H5: the band's first screen holds 4 styles; the header table drops its bold */
+.cs-head .hero .dg b{font-weight:var(--w-reg)}
+/* I1, I5: single proofs sit straight on the page; only a pair (one comparison) and the photo set keep a sheet */
+.study-body .fig.proof .pimg{background:none;padding:0}
+.study-body .jrow.flow.pair > .fig.proof .pimg,.study-body .jrow.pair.same > .fig .pimg{background:var(--mat);padding:var(--s-5) var(--s-2) var(--s-2)}
+.study-body .fig.proof .pimg .tag{position:absolute;left:0;top:0}
+/* I1: the illustration crops and side-by-side pairs sit on the page; only the before/after frame and the photo set keep a sheet */
+.study-body .fig.crops .crow{background:none;padding:0}
+.study-body .jrow.flow.pair > .fig.proof .pimg{background:none;padding:var(--s-4) 0 0}
+@media (max-width:719px){.study-body .jrow.pair.same > .fig .pimg{background:none;padding:var(--s-4) 0 0}}
+/* J2: no color mark on every frame; the label tint is the one label color on the page (H10) */
+.study-body .slot > h2.mono::before{content:none}
+
+/* ==== v22: figures without mats hug their image; caption shares the figure's left edge and width (E4) ==== */
+.study-body .fig:is(.shot,.proof):not(.jrow.flow > .fig):not(.jrow.pair.same > .fig):not(.photos > .fig){width:fit-content;max-width:100%}
+.study-body .fig:is(.shot,.proof) > figcaption{contain:inline-size;max-width:min(100%,48em)}
+.study-body .fig.proof .pimg{justify-content:flex-start}
+.study-body .fig .pv{justify-content:flex-start}
+.study-body .fig .pv > .pimg{flex:0 1 auto!important}
+@media (min-width:720px){
+  .study-body .slot > .figs > .fig.narrow{margin-left:calc((100% + 3 * var(--s-4)) / 4);max-width:calc((100% - var(--s-4)) * 3 / 4)}
+}
+
+/* ==== v23 (2026-12-19): Tyler's color play (v20) back on top of v21/v22 type and space. I1, I5, J2 recorded as deliberate misses for his ask. ==== */
+.study-body .slot > h2.mono::before{content:"";display:block;width:24px;height:3px;background:var(--bg);margin-bottom:12px}
+.study-body .slot.peak{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax)}
+.study-body .slot.peak > h2.mono{color:color-mix(in srgb,var(--bg) 40%,var(--cream))}
+.study-body > .wrap:has(> .slot.lead.peak:first-child){padding-top:0}
+/* one label color on the wash (H10) */
+.study-body .slot.peak .mono:not(.dg *){color:color-mix(in srgb,var(--bg) 40%,var(--cream))}
 </style>
 </head>
 <body>
@@ -383,7 +506,8 @@ main{min-height:100vh;display:flex;flex-direction:column}
     <header class="wrap head">
       <div class="id">
         <a class="brand" href="#" data-go="home">Tyler Bosch</a>
-        <p class="line">Design Strategy from pixel to policy</p>
+        <p class="line" style="padding-bottom:6px">Design Strategy from pixel to policy</p>
+        <p class="line sub">Product designer for complex workflows, and for the organizations behind them. Open to full-time roles and consulting.</p>
       </div>
       <ul class="reach mono">
         <li><a href="mailto:tyler.bosch@gmail.com">tyler.bosch@gmail.com</a></li>
@@ -410,10 +534,9 @@ main{min-height:100vh;display:flex;flex-direction:column}
           <div class="wrap sum"></div>
         </div>
         <section class="g-navy study-body">
-          <div class="wrap"><div class="slot"><h2 class="mono">The path</h2><div class="body"><p>Since then it's pulled me from brand into product, from product into enterprise systems, and from systems into helping organizations decide what matters.</p><p>For a decade that meant products: internal finance tools at Amazon, analytics for streaming platforms at Whip Media, a direct-to-consumer apparel site at SanMar.</p><p>The through line: design is people working a problem out together, deciding what's important and why. I zoom in and out until that's clear.</p></div></div><div class="slot"><h2 class="mono">How I work</h2><div class="body"><p>What pulls me in is overlapping systems with constraints that haven't been named yet. I step back and ask whether we need both systems, one, or neither. Sometimes the systems are fine and I was looking at it wrong.</p><p>My first 2 weeks are mostly talking to people. The people doing the work usually know what's wrong. They just haven't been asked in a way that let them say it.</p></div></div><div class="slot"><h2 class="mono">The question</h2><div class="body"><p>Is this actually the problem, or is this where the problem is showing up?</p><p>A confusing interface is often the visible end of a broken process or unclear ownership. So I work at whichever scale the fix belongs. Sometimes that's the screen. Sometimes it's who's allowed to decide.</p></div></div><div class="slot"><h2 class="mono">Now</h2><div class="body"><p>Since December 2025 I've been embedded with Waypost, a survivor services nonprofit with a 50-year history, during an organizational transition. I map how work moves through the organization, digital and human, and design the tools and shared language people use to do it.</p><p>Strategy only matters once it turns into something people use. I still make those things, and I still like making them.</p></div></div><div class="slot"><h2 class="mono">AI</h2><div class="body"><p>I'm model agnostic. I use Claude myself, and at Waypost saved Gemini assistants do a lot of the repetitive work.</p><p>Models get things wrong. All the time. So I check everything one hands me, and I've been burned enough to mean it.</p><p>They take over parts of a process. The judgment stays with the person.</p></div></div><div class="slot"><h2 class="mono">Outside work</h2><div class="body"><p>I've always liked style and clothes, so I buy and resell vintage workwear.</p></div></div></div>
+          <div class="wrap"><div class="slot"><h2 class="mono">The path</h2><div class="body"><p>Since then it's pulled me from brand into product, from product into enterprise systems, and from systems into helping organizations decide what matters.</p><p>Most of that has been products: internal finance tools at Amazon, analytics for streaming platforms at Whip Media, a direct-to-consumer apparel site at SanMar.</p><p>The through line: design is people working a problem out together, deciding what's important and why. I zoom in and out until that's clear.</p></div></div><div class="slot"><h2 class="mono">How I work</h2><div class="body"><p>What pulls me in is overlapping systems with constraints that haven't been named yet. I step back and ask whether we need both systems, one, or neither. Sometimes the systems are fine and I was looking at it wrong.</p><p>My first 2 weeks are mostly talking to people. At Waypost that was 3 surveys, one of them 189 questions for the advocates. The people doing the work usually know what's wrong. They just haven't been asked in a way that let them say it.</p></div></div><div class="slot"><h2 class="mono">The question</h2><div class="body"><p>Is this actually the problem, or is this where the problem is showing up?</p><p>A confusing interface is often the visible end of a broken process or unclear ownership. So I work at whichever scale the fix belongs. Sometimes that's the screen. Sometimes it's who's allowed to decide.</p></div></div><div class="slot"><h2 class="mono">Recently</h2><div class="body"><p>From December 2025 to December 2026 I was embedded with Waypost, a survivor services nonprofit with a 50-year history, during an organizational transition. I start by surveying how work moves through the organization, digital and human, and design the tools and shared language people use to do it.</p><p>Strategy only matters once it turns into something people use. I still make those things, and I still like making them.</p></div></div><div class="slot"><h2 class="mono">AI</h2><div class="body"><p>I use Claude myself, and at Waypost saved Gemini assistants did a lot of the repetitive work. They never see client records.</p><p>Models get things wrong. All the time. So I check everything one hands me, and I've been burned enough to mean it.</p><p>They take over parts of a process. The judgment stays with the person.</p></div></div><div class="slot"><h2 class="mono">Outside work</h2><div class="body"><p>I've always liked style and clothes, so I buy and resell vintage workwear.</p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="about">← Close</a>
-            <a class="next" href="#" data-open="amazonbusiness"><b>Next · Amazon Business</b><p class="mono">Brand, Product</p></a>
           </nav>
         </section>
       </div>
@@ -425,19 +548,18 @@ main{min-height:100vh;display:flex;flex-direction:column}
             <p class="mono num">Brand, Product · Amazon</p>
             <h2 class="title"><span>Amazon Business</span><i class="arr" aria-hidden="true">→</i></h2>
           </div>
-          <p class="mono when">2012 to 2017</p>
+          <div class="side"><p class="mono when">2012 to 2017</p><!--/thumb--></div>
         </div>
       </a>
       <div class="panel" id="panel-amazonbusiness" hidden>
-        <div class="g-band head">
-          <div class="wrap cs-head"><p class="thesis">You can't create coherence without systems.</p></div>
-          <div class="wrap sum"><div class="slot"><h2 class="mono">Where</h2><div class="body"><p>Amazon Business, May 2012 to January 2017.</p></div></div><div class="slot"><h2 class="mono">My role</h2><div class="body"><p>UX / Visual Designer. Art direction, and owner of the global brand system.</p></div></div></div>
-        </div>
-        <section class="g-navy study-body">
-          <div class="wrap"><div class="slot"><h2 class="mono">The system</h2><div class="body"><p>I owned the brand system for Amazon Business. It covered photography direction, an illustration system, the type, color, and layout templates for marketing pages and campaigns, and UI components on product surfaces.</p><p>The photography set ran by customer segment: lab, school, janitorial, IT, office, woodwork.</p><p>Product was the obvious next step. Graphic design is organizing information and putting it in front of someone in a sequence. Product adds a person who acts on it.</p></div><div class="photos blk-full"><div class="jrow"><figure class="fig" style="--a:1.00819"><a href="img/amazon-business/lab.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/lab.jpg" width="1600" height="1587" loading="lazy" alt="A graduated cylinder and a beaker with colored liquids on white."></a><figcaption class="mono">Lab</figcaption></figure><figure class="fig" style="--a:1.66320"><a href="img/amazon-business/woodwork.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/woodwork.jpg" width="1600" height="962" loading="lazy" alt="Overhead: rolled plans, safety glasses, gloves, hammer, pliers, cut boards, sawdust on steel."></a><figcaption class="mono">Woodwork</figcaption></figure><figure class="fig" style="--a:1.69343"><a href="img/amazon-business/it.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/it.jpg" width="928" height="548" loading="lazy" alt="Blue parts bins with cables and a mouse beside an Amazon smile box, blue wall."></a><figcaption class="mono">IT</figcaption></figure><figure class="fig" style="--a:1.49953"><a href="img/amazon-business/office.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/office.jpg" width="1600" height="1067" loading="lazy" alt="A hand passing an Amazon box to a man at a desk."></a><figcaption class="mono">Office</figcaption></figure></div><figure class="fig"><div class="jrow"><a href="img/amazon-business/school.jpg" target="_blank" rel="noopener" style="--a:4.06091"><img src="img/amazon-business/school.jpg" width="1600" height="394" loading="lazy" alt="Wide desk shot: globe, algebra textbooks, an Amazon smile box, tablet, papers, pencil cup, tray."></a><a href="img/amazon-business/kids.jpg" target="_blank" rel="noopener" style="--a:2.83186"><img src="img/amazon-business/kids.jpg" width="1600" height="565" loading="lazy" alt="Two students in blue uniforms with tablets, cropped below the eyes."></a></div><figcaption class="mono">School</figcaption></figure></div><figure class="fig blk-col blk-half"><div class="imgpanel"><a href="img/amazon-business/landing.png" target="_blank" rel="noopener"><img src="img/amazon-business/landing.png" width="1024" height="1431" loading="lazy" alt="Amazon Business landing page: Everything you love about Amazon. For work. Six feature blocks and an analytics dashboard promo."></a></div><figcaption class="mono">The Amazon Business landing page.</figcaption></figure></div></div>
+        <div class="g-band head"><div class="wrap cs-head"><p class="thesis">I art directed and owned the brand system for Amazon Business: photography, illustration, type and layout, and the components on product pages. It&#x27;s where I learned you can&#x27;t create coherence without systems.</p><div class="sumrow"><div><h3 class="mono">Where</h3><p>Amazon Business, May 2012 to January 2017.</p></div><div><h3 class="mono">My role</h3><p>UX / Visual Designer. Art direction, and owner of the global brand system.</p></div><div><h3 class="mono">What changed</h3><p>The brand work included the landing pages for the new program overview and registration, where I was design lead. Registration conversion rose nearly 20%.</p></div></div></div></div>
+        <section class="g-navy study-body"><div class="wrap"><div class="slot frame lead"><h2 class="mono">Two brands</h2><div class="body"><p>Amazon Business had to read as Amazon and still speak to someone buying for work.</p></div><div class="figs"><figure class="fig dia full "><div class="pv"><div class="dgwrap "><div class="dg dg-venn" role="img" aria-label="Brand traits. Amazon: enthusiastic, approachable, witty, self-effacing. Shared: trustworthy, smart, respectful, pioneering. Amazon Business: efficient and convenient, straightforward, intuitive, valuable.">
+<div class="v-l"><span class="dg-k">Amazon</span><p>Enthusiastic</p><p>Approachable</p><p>Witty</p><p>Self-effacing</p></div>
+<div class="v-m"><span class="dg-k">Both</span><p>Trustworthy</p><p>Smart</p><p>Respectful</p><p>Pioneering</p></div>
+<div class="v-r"><span class="dg-k">Amazon Business</span><p>Efficient and convenient</p><p>Straightforward</p><p>Intuitive</p><p>Valuable</p></div>
+</div></div><div class="ctx"><span class="mono">Original</span><a href="img/amazon-business/brand-traits.png" target="_blank" rel="noopener"><img src="img/amazon-business/brand-traits.png" width="1017" height="682" style="max-width:1017px" loading="lazy" alt=""></a></div></div><figcaption>Brand traits. Amazon on the left, Amazon Business on the right, 4 shared in the overlap.</figcaption></figure></div></div><div class="slot frame peak"><h2 class="mono">Photography</h2><div class="body"><p>I directed the photography by customer segment: lab, school, janitorial, IT, office, woodwork.</p></div><div class="figs"><div class="photos"><figure class="fig photo full" style="--a:1.00819"><div class="pimg"><a href="img/amazon-business/lab.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/lab.jpg" width="1600" height="1587" style="max-width:1600px" loading="lazy" alt="A graduated cylinder and a beaker with colored liquids on white."></a></div><figcaption>Lab</figcaption></figure><figure class="fig photo full" style="--a:1.69343"><div class="pimg"><a href="img/amazon-business/it.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/it.jpg" width="928" height="548" style="max-width:928px" loading="lazy" alt="Blue parts bins with cables and a mouse beside an Amazon smile box."></a></div><figcaption>IT</figcaption></figure><figure class="fig photo full" style="--a:1.49953"><div class="pimg"><a href="img/amazon-business/office.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/office.jpg" width="1600" height="1067" style="max-width:1600px" loading="lazy" alt="A hand passing an Amazon box to a man at a desk."></a></div><figcaption>Office</figcaption></figure><figure class="fig photo full" style="--a:1.66320"><div class="pimg"><a href="img/amazon-business/woodwork.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/woodwork.jpg" width="1600" height="962" style="max-width:1600px" loading="lazy" alt="Overhead: rolled plans, safety glasses, gloves, hammer, pliers, cut boards, sawdust on steel."></a></div><figcaption>Woodwork</figcaption></figure><figure class="fig photo full" style="--a:2.11640"><div class="pimg"><a href="img/amazon-business/janitorial.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/janitorial.jpg" width="1600" height="756" style="max-width:1600px" loading="lazy" alt="Overhead: an orange extension cord, a clipboard, keys, a radio, and a bin of cleaning cloths on a wood table."></a></div><figcaption>Janitorial</figcaption></figure><figure class="fig photo full" style="--a:4.06091"><div class="pimg"><a href="img/amazon-business/school.jpg" target="_blank" rel="noopener"><img src="img/amazon-business/school.jpg" width="1600" height="394" style="max-width:1600px;object-position:6% 50%" loading="lazy" alt="Wide desk shot: globe, algebra textbooks, an Amazon smile box, tablet, papers."></a></div><figcaption>School</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">Illustration</h2><div class="body"><p>An illustration system for the offers a photo can&#x27;t show: price savings, shipping, the catalog.</p></div><div class="figs"><figure class="fig crops full"><div class="crow"><div class="pimg" style="--a:2.05263"><a href="img/amazon-business/illustrations.png" target="_blank" rel="noopener"><img src="img/crops/illustrations-c0.png" width="390" height="190" style="max-width:390px" loading="lazy" alt="Three benefit sections with line illustrations: business price savings, fast convenient shipping, business products."></a></div><div class="pimg" style="--a:2.05263"><a href="img/amazon-business/illustrations.png" target="_blank" rel="noopener"><img src="img/crops/illustrations-c1.png" width="390" height="190" style="max-width:390px" loading="lazy" alt="Three benefit sections with line illustrations: business price savings, fast convenient shipping, business products."></a></div><div class="pimg" style="--a:2.05263"><a href="img/amazon-business/illustrations.png" target="_blank" rel="noopener"><img src="img/crops/illustrations-c2.png" width="390" height="190" style="max-width:390px" loading="lazy" alt="Three benefit sections with line illustrations: business price savings, fast convenient shipping, business products."></a></div></div><figcaption>3 offers, one line style, one blue.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">On the product</h2><div class="body"><p>The same type, color and layout templates ran through the marketing pages and campaigns, and the components carried onto product surfaces.</p></div><div class="figs"><div class="jrow flow"><figure class="fig shot full" style="--a:0.71558"><div class="pimg"><a href="img/amazon-business/landing.png" target="_blank" rel="noopener"><img src="img/amazon-business/landing.png" width="1024" height="1431" style="max-width:1024px" loading="lazy" alt="Amazon Business landing page: Everything you love about Amazon. For work. Six feature blocks and an analytics dashboard promo."></a></div><figcaption>The landing page. The headline does the brand&#x27;s job in 7 words: &quot;Everything you love about Amazon. For work.&quot;</figcaption></figure><figure class="fig shot full" style="--a:1.56777"><div class="pimg"><a href="img/amazon-business/mobile.png" target="_blank" rel="noopener"><img src="img/amazon-business/mobile.png" width="1041" height="664" style="max-width:1041px" loading="lazy" alt="Three mobile screens: shipping benefits and business selection, enterprise business solutions, and a customer quote asking Do you buy for work?"></a></div><figcaption>The same system on a phone.</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">What I took from it</h2><div class="body"><p>Product was the obvious next step. Graphic design is organizing information and putting it in front of someone in a sequence. Product adds a person who acts on it.</p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="amazonbusiness">← Close</a>
-            <a class="next" href="#" data-open="tax"><b>Next · Amazon Tax</b><p class="mono">Product, System</p></a>
           </nav>
         </section>
       </div>
@@ -446,22 +568,29 @@ main{min-height:100vh;display:flex;flex-direction:column}
       <a class="card st" href="#" data-open="tax" aria-expanded="false" aria-controls="panel-tax">
         <div class="wrap in">
           <div class="lead">
-            <p class="mono num">Product, System · Enterprise fintech</p>
+            <p class="mono num">Product, System · Amazon</p>
             <h2 class="title"><span>Amazon Tax</span><i class="arr" aria-hidden="true">→</i></h2>
           </div>
-          <p class="mono when">2019 to 2020</p>
+          <div class="side"><p class="mono when">2019 to 2020</p><!--/thumb--></div>
         </div>
       </a>
       <div class="panel" id="panel-tax" hidden>
-        <div class="g-band head">
-          <div class="wrap cs-head"><p class="thesis">Several new tax tools each asked for the same things. I proposed building them once, as one hub.</p></div>
-          <div class="wrap sum"><div class="slot"><h2 class="mono">Where</h2><div class="body"><p>Amazon Tax Technology, building new internal tools for one tax department.</p></div></div><div class="slot"><h2 class="mono">My role</h2><div class="body"><p>Sole designer, March 2019 to September 2020. There was no design team when I started.</p></div></div><div class="slot"><h2 class="mono">What changed</h2><div class="body"><div class="metric" data-metric><p class="cover">The hub was accepted as the direction for Tax Technology's tools. Processing efficiency rose 32%, a figure that covers the tools as a set.</p><span class="mrule" aria-hidden="true" style="max-width:30em"></span><p class="fig">+32%</p></div></div></div></div>
-        </div>
-        <section class="g-navy study-body">
-          <div class="wrap"><div class="slot"><h2 class="mono">The hub</h2><div class="body"><p>Each tool arrived as its own project, with its own requirements document and its own project manager. I was the designer on all of them, and the documents kept asking for the same things: a way to see status, and a list of what's waiting on you.</p><p>I took a few screens to the principal technical product manager. One hub: you log in and see the tools tied to your work, what you've done across them, and what's waiting on you. I ruled out separate tools, each with its own inbox.</p><p>Every tool also needed approvals, and nobody had called that out. The AWS design system we built on had no pattern for them, so I built one from its existing parts, and the team that owns the design system added it to the library.</p><p>I left for another engagement before the hub was finished. Other people finished it, and it was used.</p></div><figure class="fig blk-full board"><div class="stack"><div class="imgpanel"><a href="img/amazon-tax/approvals-anatomy-2.png" target="_blank" rel="noopener"><img src="img/amazon-tax/approvals-anatomy-2.png" width="1330" height="706" loading="lazy" alt="Approvals anatomy board: replace and add behavior."></a></div></div><figcaption class="mono">The approval pattern.</figcaption></figure></div></div>
+        <div class="g-band head"><div class="wrap cs-head"><p class="thesis">Amazon&#x27;s tax department was getting several new tools, each built as its own project. I designed several of them, knew all of them in depth, saw they kept asking for the same things, and proposed one hub: a single home page for all of them.</p><div class="sumrow"><div><h3 class="mono">Where</h3><p>Amazon Tax Technology. New internal tools for one tax department, used by finance people who lived in Excel and did most of this work by hand.</p></div><div><h3 class="mono">My role</h3><p>Sole designer, March 2019 to September 2020. There was no design team when I started. I worked with a principal technical product manager, a technical project manager, and the product owner for each tool.</p></div><div><h3 class="mono">What changed</h3><p>The hub was accepted as the direction for Tax Technology&#x27;s tools. Processing efficiency rose 32% across the tools as a set; I can&#x27;t split that by tool. I left for another engagement before the hub was finished. The team finished it, and people used it.</p></div></div></div></div>
+        <section class="g-navy study-body"><div class="wrap"><div class="slot frame lead peak"><h2 class="mono">The hub</h2><div class="body"><p>You log in and see the tools tied to your work, what you&#x27;ve done in them, and what&#x27;s waiting on you. If another tool needs your approval, it shows up here.</p></div><div class="figs"><figure class="fig dia full "><div class="pv"><div class="dgwrap "><div class="dg dg-hub" role="img" aria-label="One home page in the middle, six tools around it: Payments, BAMM, Vault, TOM, Data Ingestion, Starling.">
+<div class="t">Payments</div>
+<div class="t">BAMM</div>
+<div class="t">Vault</div>
+<div class="hub"><span class="dg-k">Home page</span><b>What's waiting on you, what you've done, approvals from every tool</b></div>
+<div class="t">TOM</div>
+<div class="t">Data Ingestion</div>
+<div class="t">Starling</div>
+</div></div><div class="ctx"><span class="mono">Original board</span><a href="img/amazon-tax/hub-overview.png" target="_blank" rel="noopener"><img src="img/amazon-tax/hub-overview.png" width="2000" height="1442" style="max-width:2000px" loading="lazy" alt=""></a></div></div><figcaption>The proposal in one picture. One home page in the middle, 6 tools behind it.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">How I got there</h2><div class="body"><p>Each tool came with its own requirements document and its own project manager. I designed several and knew all of them in depth, and the documents kept asking for the same 2 things: a way to see status, and a list of what&#x27;s waiting on you.</p><p>The budget tool&#x27;s requirements said a requester &quot;gets no notification once the matter is approved.&quot; The payments requirements asked that &quot;users can track statuses at a payment and batch level.&quot;</p><p>It took me a while to see it. For months I treated them as separate projects, because that&#x27;s how they arrived.</p></div><div class="figs"><figure class="fig dia full "><div class="dgwrap "><div class="dg dg-cards" role="img" aria-label="Status goals from the three payments personas.">
+<div><span class="dg-k">Payment requester</span><p>"Real Time Payments Status"</p><p>"Prompt notification on issues impacting payment approval"</p></div>
+<div><span class="dg-k">Payment approver</span><p>"Visibility to management chain and other Approvers' review status and comments"</p><p>"Immediate visibility for payment requesters on changes in my approval status"</p></div>
+<div><span class="dg-k">Financial analyst</span><p>"Single source of truth for communicating on Payments / Payment Status"</p><p>"Prompt follow up / effective communication on payment status requests"</p></div>
+</div></div><figcaption>Personas for the payments tool. All 3 list status among their goals.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">The pitch</h2><div class="body"><p>I put a few screens together and took them to the principal technical product manager. It helped that one system is less to build than several, so engineering had reasons of their own.</p><p>The trade-off was real. Product owners gave up some say over their own corner so the people using the tools got something better. I don&#x27;t think everyone loved that.</p></div><div class="figs"><figure class="fig shot full" style="--a:1.50000"><div class="pimg"><a href="img/amazon-tax/workbench-ia.png" target="_blank" rel="noopener"><img src="img/amazon-tax/workbench-ia.png" width="1800" height="1200" style="max-width:1800px" loading="lazy" alt="Information architecture for the Workbench landing portal: persistent header, navigation, and primary content with tasks, toolbox, workgroups, and onboarding."></a></div><figcaption>Home page structure, October 2019. Every task links back to where it came from.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">Approvals</h2><div class="body"><p>Every tool needed approvals, and nobody had called that out. The AWS design system we built on, Polaris, had no pattern for them, so I built one from its existing parts.</p><p>I wasn&#x27;t sure it would hold across tools with different business rules. It did, and the team that owns the design system added it to their library.</p></div><div class="figs"><div class="jrow flow"><figure class="fig photo full" style="--a:1.33333"><div class="pimg"><a href="img/amazon-tax/whiteboard-approvals.jpg" target="_blank" rel="noopener"><img src="img/amazon-tax/whiteboard-approvals.jpg" width="1600" height="1200" style="max-width:1600px" loading="lazy" alt="Whiteboard note: Approvals, default approvers but show ability to add or edit. Below it, upload, approve, and payment steps."></a></div><figcaption>Where it started. &quot;Approvals: default approvers but show ability to add or edit.&quot;</figcaption></figure><figure class="fig shot full" style="--a:1.88385"><div class="pimg"><a href="img/amazon-tax/approvals-anatomy-2.png" target="_blank" rel="noopener"><img src="img/amazon-tax/approvals-anatomy-2.png" width="1330" height="706" style="max-width:1330px" loading="lazy" alt="Approvals anatomy board: how replacing an approver differs from adding one."></a></div><figcaption>The pattern, specified. Replacing an approver and adding one behave differently, and the board says how.</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">Payments</h2><div class="body"><p>Payments replaced a legacy tool whose bulk upload was being shut off. Some teams pushed hundreds or thousands of payments a month, and a late one meant penalties, interest, maybe an audit.</p></div><div class="figs"><figure class="fig proof shot full" style="--a:2.24439"><div class="pv"><div class="pimg"><span class="tag">Before</span><a href="img/amazon-tax/spreadsheet-errors.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/crops/spreadsheet-errors-m.png" width="560" height="300"><img src="img/crops/spreadsheet-errors-proof.png" width="1080" height="300" style="max-width:1080px" loading="lazy" alt="A payment batch spreadsheet with an added column of error notes in red, such as Required field missing: GL Code."></picture></a></div><div class="ctx"><span class="mono">Full screen</span><a href="img/amazon-tax/spreadsheet-errors.jpg" target="_blank" rel="noopener"><img src="img/amazon-tax/spreadsheet-errors.jpg" width="1800" height="802" style="max-width:1800px" loading="lazy" alt=""></a></div></div><figcaption>A payment batch in a spreadsheet, every error written out in red. One cell just says &quot;Need to figure out.&quot;</figcaption></figure><figure class="fig proof shot full" style="--a:1.40598"><div class="pv"><div class="pimg"><span class="tag">After</span><a href="img/amazon-tax/payments-errors.png" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/crops/payments-errors-m.png" width="480" height="80"><img src="img/crops/payments-errors-proof.png" width="1520" height="325" style="max-width:1520px" loading="lazy" alt="Payment Request with an error banner and a table listing rows with errors such as Field missing: GL Code."></picture></a></div><div class="ctx"><span class="mono">Full screen</span><a href="img/amazon-tax/payments-errors.png" target="_blank" rel="noopener"><img src="img/amazon-tax/payments-errors.png" width="1600" height="1138" style="max-width:1600px" loading="lazy" alt=""></a></div></div><figcaption>In the tool. 198 of 200 rows valid, and the 2 that failed say why.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">What testing changed</h2><div class="body"><p>In the April 2020 usability sessions for the budget tool, people weren&#x27;t sure what state a request was in or what they were supposed to do next. That was on the design.</p><p>I added help content in the app, standardized the language, and turned the prototypes into onboarding videos.</p></div><div class="figs"><figure class="fig narrow shot full" style="--a:1.16703"><div class="pimg"><a href="img/amazon-tax/bamm-status.png" target="_blank" rel="noopener"><img src="img/amazon-tax/bamm-status.png" width="1600" height="1371" style="max-width:1600px" loading="lazy" alt="Five versions of the same BAMM status row, showing compliance, approvals, vendor information, and system status moving from not started to pending to approved."></a></div><figcaption>The budget tool&#x27;s status row at 5 points in one request.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">Looking back</h2><div class="body"><p>I&#x27;d step back sooner. I&#x27;m not sure I could have, though. I had to work inside each tool to see how they connected.</p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="tax">← Close</a>
-            <a class="next" href="#" data-open="presshall"><b>Next · Press Hall</b><p class="mono">Product, System</p></a>
           </nav>
         </section>
       </div>
@@ -473,19 +602,14 @@ main{min-height:100vh;display:flex;flex-direction:column}
             <p class="mono num">Product, System · SanMar direct-to-consumer ecommerce</p>
             <h2 class="title"><span>Press Hall</span><i class="arr" aria-hidden="true">→</i></h2>
           </div>
-          <p class="mono when">2022 to 2023</p>
+          <div class="side"><p class="mono when">2022 to 2023</p><!--/thumb--></div>
         </div>
       </a>
       <div class="panel" id="panel-presshall" hidden>
-        <div class="g-band head">
-          <div class="wrap cs-head"><p class="thesis">Customers called because the site never said when an order would arrive. I put the answer on every page.</p></div>
-          <div class="wrap sum"><div class="slot"><h2 class="mono">Where</h2><div class="body"><p>Press Hall, SanMar's first direct-to-consumer site. Blank apparel for individual makers and small businesses.</p></div></div><div class="slot"><h2 class="mono">My role</h2><div class="body"><p>Sole designer, June 2022 to June 2023, working with the head of Press Hall, engineering, logistics, content, and customer care.</p></div></div><div class="slot"><h2 class="mono">The turn</h2><div class="body"><p>The people running the site thought the problem was the UI. A competitive audit pointed at delivery information.</p></div></div><div class="slot"><h2 class="mono">What changed</h2><div class="body"><div class="metric" data-metric><p class="cover">Conversion rose 40%. That figure covers the whole redesign, every change together.</p><span class="mrule" aria-hidden="true" style="max-width:30em"></span><p class="fig">+40%</p></div></div></div></div>
-        </div>
-        <section class="g-navy study-body">
-          <div class="wrap"><div class="turn"><div class="slot" style="padding-block:0"><h2 class="mono lbl">The audit</h2><div class="body"><div class="beats"><p class="asks">Two agencies had already worked on the site, and the people running it thought the problem was the UI. There was almost no data on how customers behaved.</p><p class="asks">I'd spent years in ecommerce at Amazon, and the site was missing things I'd seen matter. A hunch from the new guy doesn't count for much, so I went and got data.</p><p class="asks">I audited the site against 3 competitors, scoring product lists, product pages, checkout, and a heuristic review.</p><p class="beat b1">Press Hall scored 9 of 20. The leader scored 16, and its clearest strength was telling people when their order would arrive.</p><p class="asks">Press Hall gave customers a generic shipping message. Orders sat at a status of "Open."</p></div><div class="m3" data-m3 aria-hidden="true"><div class="segs"><i></i><i></i><i></i><i></i></div><div class="band"></div></div><p class="payoff" data-payoff>So customers called.</p><div class="after-payoff"><p>I took that to the head of Press Hall and the head of engineering and let them draw the conclusion. The audit set the roadmap.</p></div></div></div></div><div class="slot"><h2 class="mono">Three decisions, and one I ruled out</h2><div class="body"><div class="dec"><h3>Ask the customer for one thing.</h3><p>A zip code, in the header. "When can I expect this" is the question that decides whether someone orders, and everything else it takes to answer happens behind the screen.</p></div><div class="dec"><h3>Show the answer everywhere someone decides.</h3><p>Product lists, product pages, the cart, and checkout, with the order cutoff time. Logistics already knew which items were in stock at which location. My job was getting that in front of the person buying.</p></div><div class="dec"><h3>Replace "Open" with 6 order statuses.</h3><p>They're built around split shipments, with a tracking link for each one.</p></div><div class="dec"><h3>Ruled out: a full component library.</h3><p>Too heavy for a team this size. I customized the UI kit the front end already used, starting with the type ramp.</p></div><figure class="fig blk-col"><div class="imgpanel"><a href="img/press-hall/product-detail-page.png" target="_blank" rel="noopener"><img src="img/press-hall/product-detail-page.png" width="1008" height="1600" loading="lazy" alt="Product page wireframes side by side, labeled ORIGINAL and PROPOSED; the proposed price block carries the note: Add delivery information?"></a></div><figcaption class="mono">Original and proposed product page. The proposed price block carries the note, "Add delivery information?"</figcaption></figure></div></div><div class="slot"><h2 class="mono">What changed</h2><div class="body"><p>Conversion rose 40% across the redesign. That's the figure for the whole set of changes.</p><p>The principal engineer told me SanMar picked up the shipping status design and its API for their B2B customers. That's his account.</p></div></div><div class="slot"><h2 class="mono">Looking back</h2><div class="body"><p class="takeaway">I'd push the checkout changes faster. I knew they'd have an impact.</p></div></div></div>
+        <div class="g-band head"><div class="wrap cs-head"><p class="thesis">Customers called because the site never said when an order would arrive. Logistics already had the answer. I put it on every page where someone decides.</p><div class="sumrow"><div><h3 class="mono">Where</h3><p>Press Hall, SanMar&#x27;s first direct-to-consumer site. Blank apparel for individual makers and small businesses.</p></div><div><h3 class="mono">My role</h3><p>Sole designer, June 2022 to June 2023. Research, design and delivery with the head of Press Hall, engineering, logistics, content and customer care. Logistics and the principal engineer did the parts that made any of this possible.</p></div><div><h3 class="mono">What changed</h3><p>Conversion rose 40% across the whole redesign; I can&#x27;t credit it to any one change. The principal engineer later told me SanMar picked up the shipping status design and its API for their B2B customers. That&#x27;s his account.</p></div></div></div></div>
+        <section class="g-navy study-body"><div class="wrap"><div class="slot frame lead peak"><h2 class="mono">The answer</h2><div class="body"><p>&quot;When can I expect this&quot; is the question that decides whether someone orders. The product page answers it now.</p></div><div class="figs"><div class="jrow" style="--n:2"><figure class="fig proof shot full" style="--a:2.46032"><div class="pimg"><span class="tag">Before</span><a href="img/press-hall/pdp-before.png" target="_blank" rel="noopener"><img src="img/crops/pdp-before-proof.png" width="310" height="126" style="max-width:310px" loading="lazy" alt="The old Press Hall product page: a red trucker cap, price, colors, quantity, and add to bag, with no delivery information."></a></div><figcaption>Before. Delivery gets one generic line: &quot;Most orders delivered within 1-3 business days.&quot;</figcaption></figure><figure class="fig proof shot full" style="--a:3.14286"><div class="pimg"><span class="tag">After</span><a href="img/press-hall/pdp-delivery.png" target="_blank" rel="noopener"><img src="img/crops/pdp-delivery-proof.png" width="396" height="126" style="max-width:396px" loading="lazy" alt="Product page with a delivery box under the color picker: Estimated earliest delivery Thursday 03/17 if ordered in the next 17 hours 25 minutes, delivery to 98168."></a></div><figcaption>After. &quot;Estimated earliest delivery: Thursday 03/17,&quot; if ordered in the next 17 hours 25 minutes, for zip 98168.</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">How I got there</h2><div class="body"><p>Two agencies had worked on the site, and the people running it thought the problem was the UI. I&#x27;d spent years in ecommerce at Amazon, and the site was missing things I&#x27;d seen matter. A hunch from the new guy doesn&#x27;t count for much, so I went and got data.</p><p>I audited the site against 3 competitors: product lists, product pages, checkout and a heuristic review. Press Hall scored 9 of 20. The leader scored 16, and its clearest strength was telling people when an order would arrive.</p><p>I took that to the head of Press Hall and the head of engineering and let them draw the conclusion. The audit set the roadmap.</p></div><div class="figs"><div class="jrow" style="--n:2"><figure class="fig shot full" style="--a:1.77778"><div class="pimg"><a href="img/press-hall/competitor.jpg" target="_blank" rel="noopener"><img src="img/press-hall/competitor.jpg" width="720" height="405" style="max-width:720px" loading="lazy" alt="Slide comparing Jiffy and Press Hall: value proposition, pros, cons, and key differentiators."></a></div><figcaption>From the audit. The leader&#x27;s pitch: &quot;the fastest delivery in the blank apparel industry.&quot;</figcaption></figure><figure class="fig shot full" style="--a:1.75810"><div class="pimg"><a href="img/press-hall/recommendations.jpg" target="_blank" rel="noopener"><img src="img/press-hall/recommendations.jpg" width="705" height="401" style="max-width:705px" loading="lazy" alt="Final recommendations slide. First item: provide transparency and control around shipping."></a></div><figcaption>What I recommended. First line: &quot;Provide transparency and control around shipping.&quot;</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">One thing from the customer</h2><div class="body"><p>A real date depends on where the customer is, where the item is, how the order splits, and what time it was placed. I asked the customer for one of those: a zip code, in the header. Everything else happens behind the screen.</p></div><div class="figs"><div class="jrow" style="--n:2"><figure class="fig shot full" style="--a:2.27273"><div class="pimg"><span class="tag">Before</span><a href="img/press-hall/header-no-zip.png" target="_blank" rel="noopener"><img src="img/press-hall/header-no-zip.png" width="375" height="165" style="max-width:375px" loading="lazy" alt="Mobile header with the prompt Enter zip-code."></a></div><figcaption>Before a zip: &quot;Enter zip-code.&quot;</figcaption></figure><figure class="fig shot full" style="--a:2.27273"><div class="pimg"><span class="tag">After</span><a href="img/press-hall/header-zip.png" target="_blank" rel="noopener"><img src="img/press-hall/header-zip.png" width="375" height="165" style="max-width:375px" loading="lazy" alt="Mobile header reading Delivering to 98168."></a></div><figcaption>After: &quot;Delivering to 98168.&quot;</figcaption></figure></div></div></div><div class="slot frame split"><h2 class="mono">The information was already there</h2><div class="body"><p>Logistics knew which items were in stock at which location and how far that was from the customer. That was the hard part, and it was done. My job was getting it in front of the person buying.</p><p>The estimate now shows on product lists, product pages, the cart and checkout, with the order cutoff time.</p></div><div class="figs"><figure class="fig proof shot full" style="--a:0.63000"><div class="pv"><div class="pimg"><a href="img/press-hall/product-detail-page.png" target="_blank" rel="noopener"><img src="img/crops/product-detail-page-proof.png" width="236" height="114" style="max-width:236px" loading="lazy" alt="Product page wireframes labeled ORIGINAL and PROPOSED; the proposed price block carries the note: Add delivery information?"></a></div><div class="ctx"><span class="mono">Full screen</span><a href="img/press-hall/product-detail-page.png" target="_blank" rel="noopener"><img src="img/press-hall/product-detail-page.png" width="1008" height="1600" style="max-width:1008px" loading="lazy" alt=""></a></div></div><figcaption>Original and proposed page structure. The note on the proposed price block: &quot;Add delivery information?&quot;</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">After the order</h2><div class="body"><p>Orders sat at a status of &quot;Open,&quot; and tracking numbers were hard to find. So customers called.</p><p>I replaced &quot;Open&quot; with 6 statuses built around split shipments, with a tracking link for each shipment.</p></div><div class="figs"><figure class="fig shot full" style="--a:2.19092"><div class="pimg"><a href="img/press-hall/orders-before.png" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/crops/orders-before-m.png" width="590" height="270"><img src="img/press-hall/orders-before.png" width="1400" height="639" style="max-width:1400px" loading="lazy" alt="My Account orders list: four orders with statuses such as Preparing to ship, and 1 of 2 Delivered 1-28, 2 of 2 Delivered 1-30."></picture></a></div><figcaption>The order list: &quot;1 of 2 Delivered 1-28, 2 of 2 Delivered 1-30.&quot;</figcaption></figure><figure class="fig narrow proof shot full" style="--a:0.74231"><div class="pv"><div class="pimg"><a href="img/press-hall/order-status.png" target="_blank" rel="noopener"><img src="img/crops/order-status-proof.png" width="420" height="230" style="max-width:420px" loading="lazy" alt="Order detail page: Partially Shipped, 3 of 6 shipped, 3 of 6 delivered Monday February 13, with item rows and tracking."></a></div><div class="ctx"><span class="mono">Full screen</span><a href="img/press-hall/order-status.png" target="_blank" rel="noopener"><img src="img/press-hall/order-status.png" width="1400" height="1886" style="max-width:1400px" loading="lazy" alt=""></a></div></div><figcaption>&quot;Partially Shipped.&quot; 3 of 6 items on the way with tracking, 3 of 6 delivered Monday February 13.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">What I ruled out</h2><div class="body"><p>A full component library. A designer on SanMar&#x27;s enterprise side had built several, and after talking with them I judged it too heavy for a team this size.</p><p>I customized the UI kit the front end already used, starting with the type ramp.</p></div><div class="figs"><figure class="fig shot full" style="--a:1.60321"><div class="pimg"><a href="img/press-hall/type-ramp.png" target="_blank" rel="noopener"><img src="img/press-hall/type-ramp.png" width="1600" height="998" style="max-width:1600px" loading="lazy" alt="Type ramp with desktop and mobile headings from display down to heading 6."></a></div><figcaption>Where the kit changes started: the type ramp, desktop and mobile.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">Looking back</h2><div class="body"><p>I&#x27;d push the checkout changes faster. I knew they&#x27;d have an impact.</p><p>That&#x27;s easy to say once the trust exists, though. Showing people the work and the research is how I built it, and I&#x27;m not sure there was a shortcut.</p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="presshall">← Close</a>
-            <a class="next" href="#" data-open="waypost"><b>Next · Waypost</b><p class="mono">Organization, Service, System</p></a>
           </nav>
         </section>
       </div>
@@ -494,21 +618,68 @@ main{min-height:100vh;display:flex;flex-direction:column}
       <a class="card st" href="#" data-open="waypost" aria-expanded="false" aria-controls="panel-waypost">
         <div class="wrap in">
           <div class="lead">
-            <p class="mono num">Organization, Service, System · Current engagement</p>
+            <p class="mono num">Organization, Service, System</p>
             <h2 class="title"><span>Waypost</span><i class="arr" aria-hidden="true">→</i></h2>
           </div>
-          <p class="mono when">2025 to now</p></div>
+          <div class="side"><p class="mono when">2025 to 2026</p><!--/thumb--></div></div>
       </a>
       <div class="panel" id="panel-waypost" hidden>
-        <div class="g-band head">
-          <div class="wrap cs-head"><p class="thesis">Every request arrived as a tool. Under each one was a question about who owns what.</p></div>
-          <div class="wrap sum"><div class="slot"><h2 class="mono">Where</h2><div class="body"><p>A survivor services nonprofit of about 15 people, renamed in December 2025 after 50 years under the old name.</p></div></div><div class="slot"><h2 class="mono">My role</h2><div class="body"><p>Digital Infrastructure and Organizational Design Consultant, December 2025 to now. The only consultant, working with leadership, staff, and the board.</p></div></div><div class="slot"><h2 class="mono">The turn</h2><div class="body"><p>Finance printed and scanned grant records because of a paper mandate. I read the federal rule. It allows electronic records.</p></div></div><div class="slot"><h2 class="mono">What changed</h2><div class="body"><p>The Drive map, the on-call scheduler, the staff portal, and the board approval workflow are live, and the apps run on an account Waypost owns. The engagement is still running, so what holds after I leave hasn't been tested.</p></div></div></div>
-        </div>
-        <section class="g-navy study-body">
-          <div class="wrap"><div class="turn"><div class="slot" style="padding-block:0"><h2 class="mono lbl">The paper mandate</h2><div class="body"><div class="beats"><p class="asks">The rename came with a list: a public website, a staff portal, 2 open positions, and a culture leadership and I had sketched on a whiteboard.</p><p class="asks">Underneath the list: 12 or more Shared Drives, files still owned by people who'd left, and long-tenured staff with roles nobody had written down.</p><p class="beat b1">Then a small thing that I ended up measuring everything else against.</p><p class="asks">Finance printed and scanned because of a paper mandate for grant records. So I read the federal rule (2 CFR § 200.336). It allows electronic records.</p></div><div class="m3" data-m3 aria-hidden="true"><div class="segs"><i></i><i></i><i></i><i></i></div><div class="band"></div></div><p class="payoff" data-payoff>The mandate was an assumption, and a whole workflow was resting on it.</p><div class="after-payoff"><p>Waypost's own planning documents ask for "staff self-sufficiency without gatekeepers." I took that literally. Every fix had to keep working when the person who set it up wasn't around. That included me, and it turned out to be the hardest rule to follow.</p></div></div></div></div><div class="slot"><h2 class="mono">Three decisions, and one I ruled out</h2><div class="body"><div class="dec"><h3>Records go digital first.</h3><p>I wrote the decision document for digital-first records, then a board approval workflow for financial documents. It was working end to end by March 17.</p></div><div class="dec"><h3>On-call scheduling runs on its own.</h3><p>Part of every month went to chasing staff for on-call availability and building the calendar by hand. I built a small web app: staff enter their month, a reminder goes out on day 9, and calendar invites land in an on-call group. The person who built that calendar by hand runs it now.</p></div><div class="dec"><h3>Nothing depends on my account.</h3><p>The apps were tied to the account that made them, and mine would break the day my account was removed. I moved them to an account Waypost owns and wrote the handoff checklist.</p></div><div class="dec"><h3>Ruled out: automating the scanning.</h3><p>It would have preserved a mandate that didn't exist.</p></div></div></div><div class="slot"><h2 class="mono">What changed</h2><div class="body"><p>On-call scheduling runs without chasing anyone. Staff submit, the calendar builds itself.</p><p>12 or more Shared Drives are now 4, with access by group. Files and work boards share one map.</p><p>Both open roles were filled by the February target, from hiring packages built on a 4-trait culture framework.</p><p>Long-tenured staff designed their own roles from scratch, using a capacity assessment I built.</p><p>The engagement is still running. What holds after I leave is the real test, and it hasn't happened.</p></div></div></div>
+        <div class="g-band head"><div class="wrap cs-head"><p class="thesis">Every request at Waypost arrived as a tool. Under each one was a question about who owns what. I answered that first, then built the tool.</p><div class="sumrow"><div><h3 class="mono">Where</h3><p>A survivor services nonprofit of about 15 people, renamed in December 2025 after 50 years under the old name.</p></div><div><h3 class="mono">My role</h3><p>Design &amp; Organizational Strategy Consultant, December 2025 to December 2026. The only consultant. Most of what&#x27;s below was decided with leadership, staff and the board, and a lot of it was carried out by them.</p></div><div><h3 class="mono">What changed</h3><p>The 4-drive file structure, the on-call scheduler, the staff portal and the board approval workflow are live, and the apps run on an account Waypost owns. The engagement ended in December, so what holds after I left hasn&#x27;t been tested yet.</p></div></div><figure class="fig dia hero"><div class="dgwrap"><div class="dg dg-table" role="table" aria-label="Six requests, the ownership question under each, and what got built">
+<div class="dg-row dg-head" role="row"><span class="dg-k" role="columnheader">Arrived as</span><span class="dg-k" role="columnheader">The question under it</span><span class="dg-k" role="columnheader">What got built</span></div>
+<div class="dg-row" role="row"><b role="cell">A scheduler</b><span role="cell" data-l="The question under it">Who builds the on-call calendar, and who runs it when I'm not there?</span><span role="cell" data-l="What got built">A web app. The person who built the calendar by hand runs it.</span></div>
+<div class="dg-row" role="row"><b role="cell">A way to approve invoices</b><span role="cell" data-l="The question under it">Does the record have to be paper, and who signs off?</span><span role="cell" data-l="What got built">Digital-first records and a board approval workflow, working by March 17.</span></div>
+<div class="dg-row" role="row"><b role="cell">Shared Drives</b><span role="cell" data-l="The question under it">Who owns a file once its owner has left?</span><span role="cell" data-l="What got built">4 drives, access by group. Placement calls went to leadership.</span></div>
+<div class="dg-row" role="row"><b role="cell">Apps</b><span role="cell" data-l="The question under it">Whose account does a tool live on?</span><span role="cell" data-l="What got built">An account Waypost owns, a handoff checklist and a build standard.</span></div>
+<div class="dg-row" role="row"><b role="cell">An intranet</b><span role="cell" data-l="The question under it">Who knows what each team needs on a page?</span><span role="cell" data-l="What got built">Tools and instructions. A page is a Google Doc anyone on staff can add.</span></div>
+<div class="dg-row" role="row"><b role="cell">A client tracker</b><span role="cell" data-l="The question under it">Which system holds the record, and which holds the work?</span><span role="cell" data-l="What got built">The record stays in EmpowerDB, the work in monday and Drive, one number between them.</span></div>
+</div></div><figcaption>6 requests, the ownership question under each, and what got built.</figcaption></figure></div></div>
+        <section class="g-navy study-body"><div class="wrap"><div class="slot frame lead"><h2 class="mono">The paper mandate</h2><div class="body"><p>Finance printed and scanned grant records because of a rule everyone assumed. I read the federal rule, 2 CFR § 200.336. It allows electronic records.</p><p>The mandate was an assumption, and a whole workflow was resting on it. I ruled out automating the scanning, which would have preserved a mandate that didn&#x27;t exist.</p><p>I wrote the decision document for digital-first records, then a board approval workflow for financial documents. It was working end to end by March 17.</p></div><div class="figs"><figure class="fig dia full row"><div class="dgwrap row"><ol class="dg dg-chain" aria-label="From an assumed rule to a working workflow">
+<li class="dg-box dash"><span class="dg-k">1 · Assumed</span><b>Grant records have to be printed and scanned.</b></li>
+<li class="dg-box"><span class="dg-k">2 · Read</span><b>2 CFR § 200.336 allows electronic records.</b></li>
+<li class="dg-box"><span class="dg-k">3 · Decided</span><b>Digital-first records, in a decision document.</b></li>
+<li class="dg-box fill"><span class="dg-k">4 · Working</span><b>Board approval workflow, end to end by March 17.</b></li>
+</ol></div><figcaption>From an assumed rule to a working workflow. Redrawn for this page.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">The rule I worked to</h2><div class="body"><p>Waypost&#x27;s own planning documents ask for &quot;staff self-sufficiency without gatekeepers.&quot; I took that literally.</p><p>Every fix had to keep working when the person who set it up wasn&#x27;t around. That included me, and it turned out to be the hardest rule to follow.</p></div></div><div class="slot frame"><h2 class="mono">On-call</h2><div class="body"><p>Part of every month went to chasing staff for on-call availability and building the calendar by hand. Google Forms couldn&#x27;t take a month of multi-shift availability, so I built a small web app that could.</p><p>It was tested in February and handed over in April with a guide. The person who used to build the calendar by hand runs it now.</p></div><div class="figs"><figure class="fig dia full "><div class="dgwrap "><div class="dg">
+<ol class="dg-chain loop" aria-label="The monthly on-call loop">
+<li class="dg-box"><span class="dg-k">Each month</span><b>Staff enter their availability for the whole month, several shifts a day.</b></li>
+<li class="dg-box"><span class="dg-k">Day 9</span><b>A reminder goes out to anyone who hasn't.</b></li>
+<li class="dg-box fill"><span class="dg-k">Then</span><b>Invites land in the on-call calendar.</b></li>
+</ol>
+<p class="dg-note"><span class="dg-k">Runs it now</span> The person who used to build the calendar by hand. Handed over April 14, with a guide.</p>
+</div></div><figcaption>The monthly loop. Staff enter their month, a reminder goes out on day 9, invites land in the on-call calendar. Redrawn for this page.</figcaption></figure></div></div><div class="slot frame peak"><h2 class="mono">The files</h2><div class="body"><p>12 or more Shared Drives, some still owned by people who&#x27;d left. Now there are 4, with access by group.</p><p>Placement calls that needed operational knowledge went to leadership, on a written list, because they knew things about the work that I didn&#x27;t. In June the work boards got the same 4 areas, so files and boards follow one map.</p></div><div class="figs"><figure class="fig dia full "><div class="dgwrap "><div class="dg dg-ba">
+<div class="dg-side"><span class="dg-k">Before</span><b class="dg-big">12+ Shared Drives</b>
+<div class="dg-grid12" aria-hidden="true"><i></i><i></i><i class="dash"></i><i></i><i></i><i></i><i class="dash"></i><i></i><i></i><i></i><i></i><i class="dash"></i></div>
+<p>Shared by invite. Dashed: the owner had left.</p></div>
+<div class="dg-arrow" aria-hidden="true">→</div>
+<div class="dg-side"><span class="dg-k">After</span><b class="dg-big">4 drives</b>
+<ul class="dg-grid4"><li>Program work</li><li>Operations</li><li>Administration</li><li>Archive</li></ul>
+<p>Access by group. Creating new drives switched off. The work boards use the same map.</p></div>
+</div></div><figcaption>12+ drives to 4. Dashed boxes had owners who&#x27;d left. Redrawn for this page; real drive names stay private.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">The intranet</h2><div class="body"><p>There was no single place to start. Staff went to the monday boards, to Drive&#x27;s own search, and to a separate map of where files go.</p><p>My first build, on December 3, was a view of the file system, and I turned it down the same day. I didn&#x27;t have the whole picture of what each team needs on a page, so the intranet became tools and instructions instead.</p><p>A page is a Google Doc that anyone on staff can add. Editors change the navigation by pasting a link, and every color has to pass a contrast check before it saves. It went live to all staff on December 4, and its settings sit on an account Waypost owns.</p></div><div class="figs"><figure class="fig shot full" style="--a:1.60000"><div class="pimg"><a href="img/waypost/intranet-section.png" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/crops/intranet-section-m.png" width="1500" height="1210"><img src="img/waypost/intranet-section.png" width="2880" height="1800" style="max-width:2880px" loading="lazy" alt="The Brand and marketing section of the staff intranet: a light side nav with Brand guide and Templates under the open section, and the page built from one Google Doc with links to the brand guide, logos and templates."></picture></a></div><figcaption>A section is one Google Doc. Its headings become the subsections in the side nav.</figcaption></figure><figure class="fig proof shot full" style="--a:2.84058"><div class="pimg"><a href="img/waypost/intranet-navigation-editor.png" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/waypost/intranet-navigation-editor-m.png" width="1015" height="400"><img src="img/crops/intranet-navigation-editor-proof.png" width="1960" height="690" style="max-width:1960px" loading="lazy" alt="The style guide page for editors: a Link field and a Display name field with an Add link button, and the list of top bar items with up and down arrows, Show checkboxes and Remove buttons."></picture></a></div><figcaption>Editors change the navigation by pasting a link and naming it. No code.</figcaption></figure><figure class="fig proof shot full" style="--a:1.98000"><div class="pimg"><a href="img/waypost/intranet-color-contrast.png" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/crops/intranet-color-contrast-m.png" width="890" height="210"><img src="img/crops/intranet-color-contrast-proof.png" width="1980" height="1000" style="max-width:1980px" loading="lazy" alt="The Colors and type settings: each color with its hex value and the contrast ratios it reaches, each marked with a check."></picture></a></div><figcaption>Every color shows its contrast ratio and has to pass before Save works.</figcaption></figure><div class="jrow flow pair"><figure class="fig proof shot full" style="--a:1.48980"><div class="pimg"><span class="tag">Ruled out</span><a href="img/waypost/intranet-nav-dec10.png" target="_blank" rel="noopener"><img src="img/crops/intranet-nav-dec10-proof.png" width="1460" height="980" style="max-width:1460px" loading="lazy" alt="The December 10 version: a dark green sidebar with light text and a bright green block on the open section."></a></div><figcaption>Ruled out: the dark sidebar from December 10. I turned it down the next day; the pattern was fine, the look was wrong.</figcaption></figure><figure class="fig proof shot full" style="--a:1.48980"><div class="pimg"><span class="tag">Chosen</span><a href="img/waypost/intranet-nav-chosen.png" target="_blank" rel="noopener"><img src="img/crops/intranet-nav-chosen-proof.png" width="1460" height="980" style="max-width:1460px" loading="lazy" alt="The version live on December 14: a light side nav where the open section shows its subsections."></a></div><figcaption>Live on December 14: a light side nav, with the open section showing its subsections.</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">The client tracker</h2><div class="body"><p>Advocates asked for a tasks-first view of client work. The client&#x27;s full record stays in EmpowerDB, the nonprofit&#x27;s client database. The work lives in monday and Drive, and the EmpowerDB number is the only link between them.</p><p>Entering a new client went from a 35-question monday form, counted in November, to 4 fields on the New client page in December.</p><p>Claude, which built most of the code on my decisions, had also built assignment to one advocate, follow-up notifications and to-dos that made themselves. I hadn&#x27;t asked for them. On December 13 we turned them off, 18 monday rules in all. On a team this small, work is shared, not assigned.</p><p>It was tested with test clients only.</p></div><div class="figs"><figure class="fig dia wtext "><div class="dgwrap "><div class="dg dg-ba rw" role="img" aria-label="The record stays in EmpowerDB. The work lives in monday and Drive. The EmpowerDB number is the only link, and nothing flows back into EmpowerDB.">
+<div class="dg-side"><span class="dg-k">The record</span><b class="dg-big">EmpowerDB</b><p>The client's full record. Activities are entered by hand.</p></div>
+<div class="dg-arrow" aria-hidden="true"><span class="dg-k">One number</span><span class="ar">↔</span></div>
+<div class="dg-side fill"><span class="dg-k">The work</span><b class="dg-big">monday and Drive</b><p>Stage, to-dos, requests and the client folder, through the intranet pages.</p></div>
+</div>
+<p class="dg-note"><span class="dg-k">No path back</span> Nothing can push data into EmpowerDB.</p></div><figcaption>The record and the work, with one number between them. Nothing flows back into EmpowerDB. Redrawn for this page.</figcaption></figure><div class="jrow flow pair"><figure class="fig proof shot full" style="--a:1.01439"><div class="pimg"><a href="img/waypost/new-client-form.png" target="_blank" rel="noopener"><img src="img/crops/new-client-form-proof.png" width="1410" height="1390" style="max-width:1410px" loading="lazy" alt="The New client page: first name and last initial, client type, the EmpowerDB number if there is one, and the intake date."></a></div><figcaption>New client: 4 fields, first name and last initial only. The full record stays in EmpowerDB.</figcaption></figure><figure class="fig proof shot full" style="--a:0.54355"><div class="pimg"><a href="img/waypost/client-page-phone.png" target="_blank" rel="noopener"><img src="img/crops/client-page-phone-proof.png" width="780" height="1435" style="max-width:780px" loading="lazy" alt="The client page at phone width, with test data, showing the details and the code that opens the client folder."></a></div><figcaption>The client page at phone width, with the code that opens the client folder.</figcaption></figure></div><div class="jrow pair same"><figure class="fig proof shot full" style="--a:0.50505;--sw:0.6667"><div class="pimg"><span class="tag">Before</span><a href="img/waypost/client-page-before.png" target="_blank" rel="noopener"><img src="img/crops/client-page-before-proof.png" width="1000" height="1980" style="max-width:1000px" loading="lazy" alt="The client page on the morning of December 13, with test data: advocate checkboxes, a next follow-up date that sends a notification, and Needs arranging checkboxes that made to‑dos."></a></div><figcaption>Before, the morning of December 13: an assigned advocate, a follow-up date that sends a notification, and checkboxes that made to-dos.</figcaption></figure><figure class="fig proof shot full" style="--a:0.75758;--sw:1.0000"><div class="pimg"><span class="tag">After</span><a href="img/waypost/client-page-after.png" target="_blank" rel="noopener"><picture><source media="(max-width:719px)" srcset="img/crops/client-page-after-m.png" width="1000" height="1980"><img src="img/crops/client-page-after-proof.png" width="1500" height="1980" style="max-width:1500px" loading="lazy" alt="The client page after the strip-down, with test data: stage, EmpowerDB number, client type, a code to open the client folder, and one shared to-do list."></picture></a></div><figcaption>After: the details, a code that opens the client folder, and one shared to-do list. No assignment, no automation.</figcaption></figure></div></div></div><div class="slot frame"><h2 class="mono">&quot;I&#x27;m not technical&quot;</h2><div class="body"><p>I heard &quot;I&#x27;m not technical&quot; a lot there. A lot of the work was showing people they can run these systems when they&#x27;ve been intimidated by them.</p><p>The staff portal reads from the Drive itself. A page is a folder, and staff publish by filing a document.</p><p>The January surveys, one of them 189 questions for the advocates, turned up role-boundary problems around donation handling and a gap between full-time and on-call staff.</p><p>Those findings fed the role work. Long-tenured staff designed their own roles from scratch, using a capacity assessment I built. I built the assessment; they did the defining.</p><p>I also wrote and ran a 3-hour all-staff workshop built on SAMHSA&#x27;s 6 trauma‑informed principles.</p></div><div class="figs"><figure class="fig dia full "><div class="dgwrap "><ol class="dg dg-chain" aria-label="How staff publish to the portal">
+<li class="dg-box"><span class="dg-k">Staff</span><b>File a document in a Drive folder.</b></li>
+<li class="dg-box"><span class="dg-k">The folder</span><b>Is a page on the staff portal.</b></li>
+<li class="dg-box fill"><span class="dg-k">Live March 12</span><b>Staff publish it themselves.</b></li>
+</ol></div><figcaption>How staff publish to the portal: a page is a folder.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">Handoff</h2><div class="body"><p>The apps were tied to the account that made them. Mine would have broken the day my account was removed.</p><p>I moved them to an account Waypost owns, then wrote the handoff checklist and a build standard, so whoever comes next can read how the apps are made.</p></div><div class="figs"><figure class="fig dia wtext "><div class="dgwrap "><div class="dg dg-ba">
+<div class="dg-side"><span class="dg-k">Before</span><b class="dg-big">On my account</b><p>The apps break the day my account is removed.</p></div>
+<div class="dg-arrow" aria-hidden="true">→</div>
+<div class="dg-side fill"><span class="dg-k">After</span><b class="dg-big">On an account Waypost owns</b>
+<ul class="dg-list"><li>Handoff checklist</li><li>Build standard: how the apps are made</li><li>Registry: every app and its status</li></ul></div>
+</div></div><figcaption>Where the apps live, before and after the handoff.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">Where I got it wrong</h2><div class="body"><p>My first rebuild of the staff&#x27;s work boards in monday.com landed in its sales product instead of the one for managing work. I&#x27;d left out one setting, and the whole workspace went to the wrong place. My mistake.</p><p>I audited everything before deleting anything, restored boards by hand, and rebuilt it in the right place. It&#x27;s the reason there&#x27;s now a registry, a list of every app and its status, and a rule that anything retired gets set aside before it&#x27;s deleted.</p></div></div><div class="slot frame"><h2 class="mono">What changed</h2><div class="body"><p>On-call scheduling runs without chasing anyone. Both open roles were filled by the February target, from hiring packages built on a 4-trait culture framework, where each trait came with behaviors, interview questions and workshop prompts.</p><p>Surveys out January 13. Portal live March 12. Board approval workflow working March 17. Scheduler handed off April 14.</p><p>The engagement ended in December. What holds after I left is the real test, and it hasn&#x27;t happened yet.</p></div><div class="figs"><figure class="fig dia full strip"><div class="dgwrap strip"><ol class="dg dg-time" style="--n:9" aria-label="Dates on record">
+<li><span class="dg-k">Jan 13</span><b>Surveys out</b></li>
+<li><span class="dg-k">Feb</span><b>Both open roles filled</b></li>
+<li><span class="dg-k">Mar 12</span><b>Portal live</b></li>
+<li><span class="dg-k">Mar 17</span><b>Board approval workflow working</b></li>
+<li><span class="dg-k">Apr 14</span><b>Scheduler handed off</b></li>
+<li><span class="dg-k">Jun</span><b>Work boards on the same 4 areas</b></li>
+<li><span class="dg-k">Dec 4</span><b>Intranet live to all staff</b></li>
+<li><span class="dg-k">Dec 11</span><b>Client pages live</b></li>
+<li><span class="dg-k">Dec 13</span><b>Client tracker cut back</b></li>
+</ol></div><figcaption>The dates on record, January to December.</figcaption></figure></div></div><div class="slot frame"><h2 class="mono">Looking back</h2><div class="body"><p>I&#x27;d write each rule down the day I make it.</p><p>The portal&#x27;s edit-from-Drive rule existed in March, and I didn&#x27;t put it in writing until May.</p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="waypost">← Close</a>
-            <a class="next" href="#" data-open="about"><b>Next · About</b><p class="mono">Brand, product, enterprise systems, organizations</p></a>
           </nav>
         </section>
       </div>
