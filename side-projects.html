@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Side projects · Tyler Bosch</title>
+<meta name="claude:search" content="A one-page design portfolio. Stacked colored bands open in place into 4 case studies: a brand system, internal finance tools, an ecommerce delivery redesign and organizational design at a nonprofit. Each study pairs short first-person claims with work images and captions, with a resume link in the header.">
+<meta name="description" content="Design Strategy from pixel to policy. Brand, product, enterprise systems, organizations.">
+<link rel="canonical" href="https://www.tylerbosch.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tyler Bosch · Design Strategy from pixel to policy">
+<meta property="og:description" content="Design Strategy from pixel to policy. Brand, product, enterprise systems, organizations.">
+<meta property="og:url" content="https://www.tylerbosch.com/">
+<meta property="og:image" content="https://www.tylerbosch.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect y='0' width='10' height='2' fill='%238aa2ab'/%3E%3Crect y='2' width='10' height='2' fill='%23ecc45a'/%3E%3Crect y='4' width='10' height='2' fill='%23d53f6b'/%3E%3Crect y='6' width='10' height='2' fill='%23296874'/%3E%3Crect y='8' width='10' height='2' fill='%2331705a'/%3E%3C/svg%3E">
+<style>
+/* visual-system v1 (2026-12-17). One source for type, space, color. Built into index.html by build_studies.py. */
+:root{
+  /* color: the towel palette */
+  --navy:#1c2538; --cream:#e6e2d8; --edge:#f7f4ef;
+  --powder:#8aa2ab; --green:#31705a; --teal:#296874;
+  --pink:#b42d53; /* deepened from #d53f6b so cream text holds 4.5:1 */ --red:#b22846; --yellow:#ecc45a;
+  --ink2l:#465068; --ink2n:#b9c6cc;
+
+  /* type: 5 sizes, 2 weights. Small steps at the bottom for reading, a big jump to display. */
+  --sans:'Schibsted Grotesk','Helvetica Neue',Helvetica,sans-serif;
+  --mono:'Spline Sans Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --fs-1:13px;                                  /* mono labels, dates */
+  --fs-2:16px;                                  /* captions, links, small */
+  --fs-3:clamp(17px,0.3vw + 15.8px,20px);       /* body */
+  --fs-4:clamp(22px,1.2vw + 16px,32px);         /* line under the title, header */
+  --fs-5:clamp(32px,3.6vw + 14px,64px);         /* study titles */
+  --w-reg:400; --w-bold:700;
+  --lh-display:1.02; --lh-lead:1.25; --lh-body:1.6;
+  --track-display:-.035em; --track-lead:-.015em; --track-mono:.06em;
+
+  /* space: 8px base */
+  --s-1:8px; --s-2:16px; --s-3:24px;
+  --s-4:clamp(32px,3.4vw,48px);
+  --s-5:clamp(48px,5.5vw,80px);
+  --s-6:clamp(72px,8vw,128px);
+
+  /* layout */
+  --max:1320px; --gut:clamp(20px,5vw,72px); --measure:34em;
+  --ease:cubic-bezier(.65,0,.25,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--sans);font-size:var(--fs-3);line-height:var(--lh-body);font-weight:var(--w-reg);overflow-x:hidden;font-kerning:normal}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+b,strong{font-weight:var(--w-bold)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;text-transform:uppercase;letter-spacing:var(--track-mono);font-weight:var(--w-reg)}
+
+/* header */
+.top{background:var(--cream);color:var(--navy)}
+.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2) var(--s-5);padding-block:var(--s-4) var(--s-3)}
+.top .brand{display:block;font-size:var(--fs-4);font-weight:var(--w-bold);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);text-decoration:none}
+.top .line{font-size:var(--fs-4);font-weight:var(--w-reg);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);padding:0!important}
+.top .line.sub{margin-top:var(--s-2);font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
+.top .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);color:var(--navy)}
+.top .reach a{text-decoration:underline;text-decoration-thickness:1px}
+
+/* bands */
+main{min-height:100vh;display:flex;flex-direction:column}
+.cards{display:flex;flex-direction:column;flex:1;margin:0;padding:0}
+.cards > .acc:last-child{flex:1}
+.acc{--i:0;background:var(--bg);color:var(--fg)}
+.card{display:block;position:relative;text-decoration:none;color:inherit}
+a.card{cursor:pointer}
+a.card:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.card .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-1) var(--s-4);align-items:center;padding-block:var(--s-3)}
+.card .lead{display:flex;flex-direction:column;gap:var(--s-1);min-width:0}
+.card .title{font-size:var(--fs-5);font-weight:var(--w-bold);letter-spacing:var(--track-display);line-height:var(--lh-display);text-wrap:balance}
+.card .title span{background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .32s var(--ease)}
+a.card:hover .title span,a.card:focus-visible .title span{background-size:100% 3px}
+.card .title .arr{font-weight:var(--w-reg);margin-left:.15em;font-style:normal;display:inline-block;transition:transform .32s var(--ease)}
+.acc.open .card .title .arr{transform:rotate(90deg)}
+.card .side{display:flex;align-items:center;gap:var(--s-3)}
+.card .when{white-space:nowrap}
+.card .thumb{display:block;width:clamp(160px,18vw,280px);aspect-ratio:16/9;overflow:hidden;background:var(--edge);box-shadow:0 0 0 1px color-mix(in srgb,currentColor 25%,transparent)}
+.card .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 0)}
+.acc.open .card .thumb{display:none}
+.card.about .in{grid-template-columns:minmax(0,1fr) auto}
+.acc:not([data-study]) .card{min-height:clamp(88px,11vh,140px)}
+
+/* open study: band head */
+.panel{background:var(--navy);color:var(--cream)}
+.g-band{background:var(--bg);color:var(--fg)}
+.g-band .cs-head{padding-block:0 var(--s-5)}
+.thesis{font-size:var(--fs-4);font-weight:var(--w-reg);line-height:var(--lh-lead);letter-spacing:var(--track-lead);max-width:26em;text-wrap:balance}
+.g-band .sum:empty{display:none}
+
+/* frames */
+.g-navy{background:var(--navy);color:var(--cream)}
+.study-body > .wrap{padding-top:var(--s-5)}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s-3) var(--s-4);padding-block:var(--s-5)}
+.slot + .slot,.sumrow + .slot,.slot + .sumrow{border-top:1px solid rgba(230,226,216,.16)}
+.slot > .mono{padding-top:.5em;color:var(--ink2n)}
+.slot .body{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+.slot .body > p{max-width:var(--measure)}
+.slot > .figs{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s-4);margin-top:var(--s-2)}
+.frame.lead{padding-top:0}
+
+/* where / role / what changed: one strip */
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3) var(--s-4);padding-block:var(--s-4)}
+.sumrow > div{display:flex;flex-direction:column;gap:var(--s-1)}
+.sumrow .mono{color:var(--ink2n)}
+.sumrow p:not(.mono){font-size:var(--fs-2);line-height:1.55;max-width:28em}
+
+/* figures */
+.fig{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}
+/* figure widths snap to the grid: full, 2/3, 1/2 of the content width */
+.figs > .fig.w23{width:calc((100% - 2 * var(--s-3)) * 2 / 3 + var(--s-3))}
+.figs > .fig.w12{width:calc((100% - var(--s-3)) / 2)}
+.fig a{display:block;line-height:0}
+.fig img{display:block;width:100%;height:auto}
+.fig.shot img{background:#fff;box-shadow:0 0 0 1px rgba(230,226,216,.22)}
+.fig figcaption{font-size:var(--fs-2);line-height:1.5;color:var(--ink2n);max-width:40em;text-wrap:pretty}
+.fig.dia .imgpanel{background:var(--cream);padding:var(--s-4) var(--s-3)}
+.fig.dia svg{display:block;width:100%;height:auto}
+.fig .pv{display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,12vw,150px);gap:var(--s-2);align-items:start}
+.fig .ctx{display:flex;flex-direction:column;gap:6px}
+.fig.proof .ctx .mono,.fig .ctx .mono{color:var(--ink2n)}
+.fig .ctx img{opacity:.85;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.jrow{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:var(--s-3);align-items:start}
+.jrow.flow{display:flex}
+.jrow.flow > *{flex:var(--a) 1 2px}
+.photos .jrow{gap:var(--s-2)}
+
+/* review flags (preview only; launch build refuses while any remain) */
+.rflags{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* flags are never rendered; kept for old markup */
+.rflag,.flag{display:none;align-self:flex-start;max-width:40em;background:var(--yellow);color:var(--navy);padding:6px 10px;font-family:var(--mono);font-size:12px;line-height:1.45}
+
+/* end nav */
+.endnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s-3) var(--s-5);padding-block:var(--s-5) var(--s-6)}
+.endnav .back{font-size:var(--fs-4);font-weight:var(--w-bold);letter-spacing:var(--track-lead);text-decoration:none;border-bottom:3px solid var(--bg)}
+.endnav .next{text-align:right;text-decoration:none}
+.endnav .next b{display:inline-block;font-size:var(--fs-4);font-weight:var(--w-reg);letter-spacing:var(--track-lead);background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+.endnav .next:hover b,.endnav .next:focus-visible b{background-size:100% 2px}
+.endnav .next .mono{margin-top:6px;color:var(--ink2n)}
+
+/* motion: one moment per route, all of it off under reduced motion */
+#m1{position:fixed;left:0;right:0;top:0;height:6px;z-index:50;display:flex;flex-direction:column;pointer-events:none}
+#m1 i{flex:1;display:block}
+.motion .cards.armed .acc{clip-path:inset(0 0 100% 0)}
+.motion .cards.armed .card .in{opacity:0;transform:translateY(10px)}
+.motion .cards.build .acc{animation:card-in 560ms var(--ease) both;animation-delay:calc(140ms + var(--i) * 170ms)}
+.motion .cards.build .card .in{animation:type-in 420ms ease-out both;animation-delay:calc(440ms + var(--i) * 170ms)}
+@keyframes card-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes type-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:899px){
+  .top .head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .card .thumb{display:none}
+  .sumrow{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:719px){
+  .figs > .fig.w23,.figs > .fig.w12{width:100%}
+  .slot{grid-template-columns:minmax(0,1fr)}
+  .slot > .mono{padding-top:0}
+  .jrow{grid-template-columns:minmax(0,1fr)}
+  .jrow.flow{flex-direction:column}
+  .jrow.flow > *{flex:none}
+  .fig .pv{grid-template-columns:minmax(0,1fr)}
+  .fig .ctx{display:none}
+  .endnav .next{text-align:left}
+  .card .in{grid-template-columns:minmax(0,1fr);align-items:start}
+}
+.card .thumb.svg{background:var(--cream);padding:8px}
+.card .thumb.svg svg{display:block;width:100%;height:100%}
+
+/* ---- round 2 (quality bar) ---- */
+.fig img{margin-inline:0}
+.pimg{position:relative;line-height:0}
+.tag{position:absolute;left:0;top:0;z-index:1;background:var(--yellow);color:var(--navy);font-family:var(--mono);font-size:var(--fs-1);line-height:1;letter-spacing:var(--track-mono);text-transform:uppercase;padding:6px 8px}
+.figs{gap:var(--s-5)!important}
+.fig figcaption{margin-top:4px}
+
+/* lead figure in the band */
+.cs-head .hero{margin-top:var(--s-4)}
+.cs-head .hero figcaption{color:inherit}
+.g-band .fig.shot img{box-shadow:0 0 0 1px color-mix(in srgb,currentColor 30%,transparent)}
+
+/* photo grid: one row height, captions on one line, room before the next row */
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5) var(--s-2)}
+.photos .fig img{aspect-ratio:3/2;object-fit:cover;max-width:none!important}
+
+/* split: text left, figure right, no empty column */
+.slot.split{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1.5fr)}
+.slot.split > .figs{grid-column:auto;margin-top:0}
+.slot.split .body > p{max-width:none}
+
+/* peak: the frame that gets the most room */
+.slot.peak{padding-block:var(--s-6)}
+
+/* rows: one height, captions start together */
+.jrow{align-items:start}
+
+/* html diagrams: site type, cream panel, restack on narrow screens */
+.dgwrap{background:var(--cream);color:var(--navy);padding:var(--s-4) var(--s-3)}
+.dg{margin:0;padding:0;list-style:none;font-size:var(--fs-3);line-height:1.4}
+.dg b{font-weight:var(--w-bold)}
+.dg-k{display:block;font-family:var(--mono);font-size:var(--fs-1);letter-spacing:var(--track-mono);text-transform:uppercase;color:var(--ink2l);margin-bottom:6px}
+.dg-box{border:2px solid var(--navy);padding:var(--s-2) var(--s-3)}
+.dg-box.dash{border-style:dashed}
+.dg-box.fill,.dg-side.fill{background:var(--navy);color:var(--cream)}
+.dg-box.fill .dg-k,.dg-side.fill .dg-k{color:var(--ink2n)}
+.dg-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-3);counter-reset:none}
+.dg-chain > li{position:relative}
+.dg-chain > li + li::before{content:"→";position:absolute;left:calc(-1 * var(--s-3));top:50%;width:var(--s-3);text-align:center;transform:translateY(-50%);font-size:var(--fs-3);color:var(--navy)}
+.dg-note{margin-top:var(--s-3);font-size:var(--fs-2)}
+.dg-note .dg-k{display:inline;margin-right:8px}
+.dg-table{display:grid;gap:0}
+.dg-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:var(--s-3);padding-block:var(--s-2);border-top:1px solid rgba(28,37,56,.25)}
+.dg-row.dg-head{border-top:0;padding-top:0}
+.dg-row.dg-head .dg-k{margin:0}
+.dg-ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s-3);align-items:stretch}
+.dg-side{border:2px solid var(--navy);padding:var(--s-3)}
+.dg-side p{font-size:var(--fs-2);margin-top:var(--s-2)}
+.dg-big{display:block;font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead);margin-bottom:var(--s-2)}
+.dg-arrow{align-self:center;font-size:var(--fs-4)}
+.dg-grid12{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dg-grid12 i{display:block;aspect-ratio:4/3;border:2px solid var(--navy)}
+.dg-grid12 i.dash{border-style:dashed}
+.dg-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.dg-grid4 li{background:var(--green);color:var(--cream);font-weight:var(--w-bold);font-size:var(--fs-2);padding:var(--s-2)}
+.dg-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-2)}
+.dg-list li::before{content:"✓ ";font-weight:var(--w-bold)}
+.dg-time{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:var(--s-2);border-top:4px solid var(--navy);padding-top:var(--s-2)}
+.dg-time li{display:flex;flex-direction:column;font-size:var(--fs-2);line-height:1.35}
+.dg-venn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.dg-venn > div{padding:var(--s-3);display:flex;flex-direction:column;gap:6px;font-size:var(--fs-3)}
+.dg-venn .v-l{border:2px solid var(--navy);border-right:0;border-radius:999px 0 0 999px;padding-left:var(--s-5)}
+.dg-venn .v-m{background:var(--navy);color:var(--cream);font-weight:var(--w-bold)}
+.dg-venn .v-m .dg-k{color:var(--ink2n)}
+.dg-venn .v-r{border:2px solid var(--navy);border-left:0;border-radius:0 999px 999px 0;padding-right:var(--s-5);font-weight:var(--w-bold)}
+.dg-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+.dg-hub .t{border:2px solid var(--navy);padding:var(--s-2);font-weight:var(--w-bold);display:flex;flex-direction:column;gap:4px}
+.dg-hub .t small{font-weight:var(--w-reg);font-size:var(--fs-2)}
+.dg-hub .hub{grid-column:1 / -1;order:0;background:var(--navy);color:var(--cream);padding:var(--s-3)}
+.dg-hub .hub .dg-k{color:var(--ink2n)}
+.dg-hub .t:nth-child(-n+3){order:-1}
+.dg-hub .t:nth-child(n+5){order:1}
+.dg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+.dg-cards > div{border:2px solid var(--navy);padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-1);font-size:var(--fs-2)}
+
+/* home thumbnails: text thumb */
+.card .thumb.txt{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--s-2) var(--s-3);background:var(--cream);color:var(--navy)}
+.card .thumb.txt b{font-size:var(--fs-4);line-height:1.1;letter-spacing:var(--track-lead)}
+.card .thumb.txt .mono{color:var(--ink2l)}
+
+@media (max-width:899px){
+  .slot.split{grid-template-columns:minmax(0,1fr)}
+  .slot.split > .figs{grid-column:1 / -1}
+}
+@media (max-width:719px){
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dg-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .dg-row.dg-head{display:none}
+  .dg-ba{grid-template-columns:minmax(0,1fr)}
+  .dg-arrow{transform:rotate(90deg);justify-self:center}
+  .dg-time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s-3)}
+  .dg-venn{grid-template-columns:minmax(0,1fr)}
+  .dg-venn .v-l,.dg-venn .v-r{border:2px solid var(--navy);border-radius:0;padding:var(--s-3)}
+  .dg-hub,.dg-cards{grid-template-columns:minmax(0,1fr)}
+  .dg-chain > li + li::before{content:"↓";left:50%;top:calc(-1 * var(--s-3));transform:translateX(-50%)}
+  .fig .pv{grid-template-columns:minmax(0,1fr)}
+  .fig .ctx{display:none}
+}
+
+/* round 2: no stranded last words in body and captions */
+.slot .body p,figcaption{text-wrap:pretty}
+@media (max-width:719px){.dg-grid4 li{overflow-wrap:anywhere;hyphens:auto}}
+@media (max-width:480px){.dg-grid4{grid-template-columns:minmax(0,1fr)}}
+/* round 2: tag sits as a tab on the top edge, never over the screenshot */
+.tag{position:static;display:block;width:max-content}
+/* round 2: A1, lead frame sits closer to the band */
+.slot.lead{padding-top:var(--s-4)}
+.slot.lead > .figs{margin-top:0}
+
+/* ---- round 3 (v14) ---- */
+/* originals shown whole at thumbnail size */
+.fig .ctx img{aspect-ratio:auto;object-fit:contain;height:auto}
+/* hero: 3-photo strip */
+.strip3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+.strip3 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;max-width:none!important}
+/* hero: marked region on a real screen */
+.pimg.mk{position:relative;width:fit-content;max-width:100%}
+.pimg.mk img{display:block;width:100%;height:auto}
+.mark{position:absolute;outline:4px solid var(--yellow);outline-offset:2px;pointer-events:none}
+.cs-head .hero .pimg.mk{background:var(--edge)}
+/* several crops of one image, one caption */
+.crow{display:flex;gap:var(--s-3);align-items:flex-start}
+.crow > .pimg{flex:var(--a) 1 0;min-width:0}
+.crow img{display:block;width:100%;height:auto}
+/* diagram treatments by job */
+.dgwrap.strip{background:none;color:var(--cream);padding:0}
+.dgwrap.strip .dg-time{border-top-color:var(--yellow)}
+.dgwrap.strip .dg-k{color:var(--yellow)}
+.dgwrap.row{background:none;padding:0}
+.dgwrap.row .dg-chain{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dgwrap.row .dg-box{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.dgwrap.row .dg-box.dash{background:none;color:var(--cream);border-color:var(--cream)}
+.dgwrap.row .dg-box.dash .dg-k{color:var(--ink2n)}
+.dgwrap.row .dg-box.fill{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.dgwrap.row .dg-box.fill .dg-k{color:var(--navy)}
+.dgwrap.row .dg-chain > li + li::before{color:var(--cream)}
+.dgwrap.half .dg-ba{grid-template-columns:minmax(0,1fr)}
+.dgwrap.half .dg-arrow{transform:rotate(90deg);justify-self:center}
+@media (max-width:719px){
+  .crow{flex-direction:column}
+  .crow > .pimg{flex:none;width:100%}
+  .dgwrap.row .dg-chain{grid-template-columns:minmax(0,1fr)}
+  .dg-row > [data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:var(--fs-1);letter-spacing:var(--track-mono);text-transform:uppercase;color:var(--ink2l);margin:6px 0 2px}
+  .strip3{gap:6px}
+  /* home thumbnails show on phones, as a strip under the title */
+  .acc:not(.open) .card .thumb{display:block;width:100%;aspect-ratio:3/1;margin-top:var(--s-2)}
+  .card .side{flex-wrap:wrap}
+}
+/* proof beside its full screen, no gap between them */
+@media (min-width:720px){.fig .pv{display:flex;gap:var(--s-3)}.fig .pv > .pimg{flex:0 1 auto;min-width:0}.fig .pv > .ctx{flex:0 0 clamp(88px,12vw,150px)}}
+@media (max-width:719px){.thesis{text-wrap:pretty}}
+@media (max-width:719px){.acc:not(.open) .card .thumb.txt{display:flex;aspect-ratio:auto}}
+
+/* ---- round 4 (v15) ---- */
+/* proof crops sit on a mat that fills their column, so rows close at the content edge and pairs get equal frames */
+.fig.proof .pimg{position:relative;display:flex;justify-content:center;align-items:center;background:var(--edge);padding:var(--s-5) var(--s-3) var(--s-3);flex:1 1 auto!important;min-width:0}
+.fig.proof .pimg .tag{position:absolute;left:0;top:0}
+.fig.proof .pimg a{display:block;line-height:0}
+.fig.proof .pimg img{display:block;width:100%;height:auto}
+.fig .pv > .dgwrap{flex:1 1 auto;min-width:0}
+.jrow > .fig.proof{display:flex;flex-direction:column}
+.jrow > .fig.proof .pimg{flex:1 1 auto}
+/* hero mark: one for the desktop crop, one for the phone crop */
+.mark.m{display:none}
+@media (max-width:719px){
+  .pimg.mk:has(.mark.m) .mark:not(.m){display:none}
+  .mark.m{display:block}
+  .acc:not(.open) .card .thumb{aspect-ratio:16/9}
+}
+/* no stranded last word anywhere */
+p,figcaption,li,.dg b,.dg span{text-wrap:pretty}
+.slot.split .fig .pv{flex-direction:column;align-items:stretch}
+.slot.split .fig .pv > .ctx{flex:none;width:clamp(88px,12vw,150px)}
+/* a figure that sits under its own text column */
+.figs > .fig.wtext{margin-left:calc((100% - var(--s-4)) / 4 + var(--s-4));width:calc(100% - (100% - var(--s-4)) / 4 - var(--s-4))}
+@media (max-width:719px){.figs > .fig.wtext{margin-left:0;width:100%}}
+/* v16: pairs share one height, so crops of one screen keep one scale */
+.jrow.flow.pair{gap:var(--s-3);align-items:stretch}
+.jrow.flow.pair > .fig.proof .pimg{padding:var(--s-5) var(--s-2) var(--s-2)}
+@media (max-width:719px){
+  .rw .dg-arrow{transform:none;display:flex;align-items:center;gap:var(--s-2)}
+  .rw .dg-arrow .ar{display:inline-block;transform:rotate(90deg)}
+}
+/* v17: before/after on equal mats at one scale */
+.jrow.pair.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);align-items:stretch}
+.jrow.pair.same > .fig{display:flex;flex-direction:column}
+.jrow.pair.same > .fig .pimg{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:var(--s-5) var(--s-2) var(--s-2)}
+.jrow.pair.same > .fig .pimg > a{display:block;width:calc(var(--sw,1)*100%)}
+.jrow.pair.same > .fig .pimg img{width:100%;height:auto}
+@media (max-width:719px){
+  .jrow.pair.same{grid-template-columns:minmax(0,1fr)}
+  .jrow.pair.same > .fig .pimg > a{width:100%}
+}
+@media (max-width:719px){
+  /* v17: the two intranet editor crops get the full column on phones */
+  .fig.proof .pimg:has(img[src*="crops/intranet-navigation-editor"]),
+  .fig.proof .pimg:has(img[src*="crops/intranet-color-contrast"]){padding:var(--s-5) 0 var(--s-2)}
+}
+
+/* ---- 2026-12-19, Tyler's comment: lighter open state, header without photos ---- */
+/* open band: no underline; the arrow turns down and the band's small lines step back */
+.acc.open .card .title span,.acc.open a.card:hover .title span{background-size:0 3px}
+/* (v18: band labels stay full strength for contrast) */
+.acc.open a.card:hover .title .arr{transform:rotate(90deg) translateX(-3px)}
+/* band head: the line under the title, then where / role / what changed, in the band's own colors */
+.g-band .cs-head{padding-block:var(--s-1) var(--s-5)}
+.g-band .sumrow{margin-top:var(--s-4);padding-block:var(--s-3) 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.g-band .sumrow .mono{color:inherit;opacity:.75}
+.g-band .sumrow p:not(.mono){color:inherit}
+.g-band .cs-head .hero{margin-top:var(--s-5)}
+
+/* ---- v18 (2026-12-19, Tyler's comments) ---- */
+/* the arrow: a small, light cue instead of a second headline; gone once the study is open */
+.card .title .arr{font-size:.42em;font-weight:var(--w-reg);vertical-align:.5em;margin-left:.45em;opacity:.55;transition:transform .32s var(--ease),opacity .32s var(--ease)}
+a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:translateX(4px)}
+.acc.open .card .title .arr,.acc.open a.card:hover .title .arr{display:none}
+/* image groups: one sheet on one ground, tight gutters, labels sit on the photos */
+.photos{background:var(--edge);padding:var(--s-2);gap:4px}
+.photos > .fig{position:relative;margin:0}
+.photos > .fig .pimg{background:none;padding:0}
+.photos > .fig figcaption{margin:6px 0 0;color:var(--navy);font-family:var(--mono);font-size:var(--fs-1);line-height:1.4;letter-spacing:var(--track-mono);text-transform:uppercase}
+.photos{row-gap:var(--s-2)}
+.fig.crops .crow{background:var(--edge);padding:var(--s-3);gap:var(--s-2)}
+@media (max-width:719px){
+  .photos{padding:4px}
+  .fig.crops .crow{padding:var(--s-2)}
+}
+/* captions: small and tight to their image (Tyler: "much smaller and closer") */
+.fig figcaption{font-size:var(--fs-1);line-height:1.45;margin-top:8px;max-width:48em}
+.fig{gap:0}
+.fig > figcaption{margin-top:8px}
+.photos > .fig > figcaption{margin-top:6px}
+
+/* ---- v19 (2026-12-19, Tyler: "more color play in the project expands, subtle, consistent patterns") ----
+   One rule for all four studies: the band's own color carries down into the study as an accent. */
+.acc[data-study]:not([data-study="about"]) .study-body{
+  --tint:color-mix(in srgb,var(--bg) 55%,var(--cream));
+  --rule:color-mix(in srgb,var(--bg) 60%,transparent);
+  --mat:color-mix(in srgb,var(--bg) 9%,var(--edge));
+}
+/* frame labels take a light tint of the band color, with a short band-color tick above */
+.study-body .slot > h2.mono{color:var(--tint);position:relative}
+.study-body .slot > h2.mono::before{content:"";display:block;width:24px;height:3px;background:var(--bg);margin-bottom:12px}
+/* dividers between frames in the band color */
+.study-body .slot + .slot,.study-body .sumrow + .slot,.study-body .slot + .sumrow{border-top-color:var(--rule)}
+/* mats and sheets pick up a trace of the band color */
+.study-body .fig.proof .pimg,.study-body .photos,.study-body .fig.crops .crow{background:var(--mat)}
+/* Before / After / Chosen tags in the band's own colors */
+.study-body .tag{background:var(--bg);color:var(--fg)}
+/* the turn: its frame sits on a deeper wash of the band color */
+.study-body .slot.peak{background:color-mix(in srgb,var(--bg) 12%,var(--navy));box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 12%,var(--navy));clip-path:inset(0 -100vmax)}
+/* when the turn is also the lead frame, its wash meets the band with no navy strip between */
+.study-body > .wrap:has(> .slot.lead.peak:first-child){padding-top:0}
+/* v20: each band gets a wash that keeps its hue (yellow into navy went grey) */
+.acc[data-study] .study-body{--wash:color-mix(in srgb,var(--bg) 12%,var(--navy))}
+.acc[data-study="amazonbusiness"] .study-body{--wash:#3e321c}
+.acc[data-study="presshall"] .study-body,.acc[data-study="waypost"] .study-body{--wash:color-mix(in srgb,var(--bg) 25%,var(--navy))}
+.study-body .slot.peak{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash)}
+.study-body .slot.peak > h2.mono{color:color-mix(in srgb,var(--bg) 40%,var(--cream))}
+
+/* ==== v21 (2026-12-19): type, space and balance standards, sections H, I, J ==== */
+/* H2, I3: body line height 1.48; content area 1296px at 1440 (72px margins) */
+:root{--lh-body:1.48;--max:1440px;--gut:clamp(20px,5vw,80px)}
+/* H3: paragraphs one line apart, about 0.8 of a body line */
+.slot .body{gap:24px}
+/* H5: one set of styles. Title, thesis (32), body (20), body bold, small (16), small bold, caption (13 sans), label (13 mono). */
+.g-band .sumrow p:not(.mono),.sumrow p:not(.mono){font-size:var(--fs-3);line-height:var(--lh-body)}
+.dg,.dg li,.dg p,.dg b,.dg span:not(.dg-k),.dg-time li,.dg-venn > div,.dg-list,.dg-cards > div,.dg-side p,.dg-note,.dg-grid4 li,.dg-hub .t small{line-height:var(--lh-body)}
+.dg-big,.dg-arrow{font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead);font-weight:var(--w-reg)}
+/* H10: one label style everywhere: 13px mono, uppercase, .06em, regular, line height 1.45 */
+.mono,.dg-k,.tag,.dg-row > [data-l]::before,.photos > .fig figcaption{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;letter-spacing:var(--track-mono);text-transform:uppercase;font-weight:var(--w-reg)}
+.dg-k b,.dg-k strong{font-weight:var(--w-reg)}
+.tag{padding:4px 8px}
+/* H10: on the page color every label is the study's tint */
+.study-body .mono,.study-body .slot > h2.mono,.study-body .dgwrap.strip .dg-k,.study-body .fig .ctx .mono{color:var(--tint)}
+/* I5, J5: screenshots sit straight on the page: no white backing, no hairline border */
+.fig.shot img{background:none;box-shadow:none}
+/* I1, I5, J2: no tinted sections; the turn keeps its extra space but sits on the page color */
+.study-body .slot.peak{background:none;box-shadow:none;clip-path:none}
+.study-body .slot.peak > h2.mono{color:var(--tint)}
+.study-body > .wrap:has(> .slot.lead.peak:first-child){padding-top:var(--s-5)}
+.study-body .dg-box.fill .dg-k,.study-body .dg-side.fill .dg-k,.study-body .dg-venn .v-m .dg-k,.study-body .dg-hub .hub .dg-k,.study-body .dgwrap.row .dg-box.dash .dg-k{color:var(--tint)}
+/* H5: the band's first screen holds 4 styles; the header table drops its bold */
+.cs-head .hero .dg b{font-weight:var(--w-reg)}
+/* I1, I5: single proofs sit straight on the page; only a pair (one comparison) and the photo set keep a sheet */
+.study-body .fig.proof .pimg{background:none;padding:0}
+.study-body .jrow.flow.pair > .fig.proof .pimg,.study-body .jrow.pair.same > .fig .pimg{background:var(--mat);padding:var(--s-5) var(--s-2) var(--s-2)}
+.study-body .fig.proof .pimg .tag{position:absolute;left:0;top:0}
+/* I1: the illustration crops and side-by-side pairs sit on the page; only the before/after frame and the photo set keep a sheet */
+.study-body .fig.crops .crow{background:none;padding:0}
+.study-body .jrow.flow.pair > .fig.proof .pimg{background:none;padding:var(--s-4) 0 0}
+@media (max-width:719px){.study-body .jrow.pair.same > .fig .pimg{background:none;padding:var(--s-4) 0 0}}
+/* J2: no color mark on every frame; the label tint is the one label color on the page (H10) */
+.study-body .slot > h2.mono::before{content:none}
+
+/* ==== v22: figures without mats hug their image; caption shares the figure's left edge and width (E4) ==== */
+.study-body .fig:is(.shot,.proof):not(.jrow.flow > .fig):not(.jrow.pair.same > .fig):not(.photos > .fig){width:fit-content;max-width:100%}
+.study-body .fig:is(.shot,.proof) > figcaption{contain:inline-size;max-width:min(100%,48em)}
+.study-body .fig.proof .pimg{justify-content:flex-start}
+.study-body .fig .pv{justify-content:flex-start}
+.study-body .fig .pv > .pimg{flex:0 1 auto!important}
+@media (min-width:720px){
+  .study-body .slot > .figs > .fig.narrow{margin-left:calc((100% + 3 * var(--s-4)) / 4);max-width:calc((100% - var(--s-4)) * 3 / 4)}
+}
+
+/* ==== v23 (2026-12-19): Tyler's color play (v20) back on top of v21/v22 type and space. I1, I5, J2 recorded as deliberate misses for his ask. ==== */
+.study-body .slot > h2.mono::before{content:"";display:block;width:24px;height:3px;background:var(--bg);margin-bottom:12px}
+.study-body .slot.peak{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax)}
+.study-body .slot.peak > h2.mono{color:color-mix(in srgb,var(--bg) 40%,var(--cream))}
+.study-body > .wrap:has(> .slot.lead.peak:first-child){padding-top:0}
+/* one label color on the wash (H10) */
+.study-body .slot.peak .mono:not(.dg *){color:color-mix(in srgb,var(--bg) 40%,var(--cream))}
+
+/* ==== v25 (2026-12-20): figure fixes ==== */
+/* the original beside a redraw, and the full screen beside a crop, are secondary: a small, quiet pointer */
+.study-body .fig .pv > .ctx{flex:0 0 96px;gap:6px;padding-top:2px}
+.study-body .fig .ctx img{opacity:.55;transition:opacity .2s}
+.study-body .fig .ctx a:hover img,.study-body .fig .ctx a:focus-visible img{opacity:1}
+.study-body .fig .ctx .ctxl{font-size:var(--fs-1);line-height:1.35;color:var(--ink2n);opacity:.8;letter-spacing:0;text-transform:none;font-family:inherit}
+@media (max-width:719px){.study-body .fig .ctx{display:flex!important;flex-direction:row;align-items:center;gap:8px;margin-top:8px}.study-body .fig .pv{display:block}.study-body .fig .ctx img{width:56px}.study-body .fig .ctx a{flex:0 0 56px}}
+/* a Before / After tag sits above its image, never on it */
+.study-body .fig.proof .pimg:has(> .tag){padding-top:36px}
+.study-body .fig.proof .pimg > .tag{position:absolute;left:0;top:0}
+.study-body .jrow.pair.same > .fig .pimg:has(> .tag){padding-top:var(--s-5)}
+/* the pointer sits on one line under the caption, inside the column (Fable, Dec 20) */
+.study-body .fig:has(> .pv > .ctx){display:flex;flex-direction:column;align-items:stretch}
+.study-body .fig > .pv:has(> .ctx){display:contents}
+.study-body .fig > .pv > :not(.ctx){order:1}
+.study-body .fig:has(> .pv > .ctx) > figcaption{order:2}
+.study-body .fig .pv > .ctx{order:3;display:flex!important;flex-direction:row;align-items:center;gap:10px;margin-top:10px;padding:0;flex:none}
+.study-body .fig .ctx a{flex:0 0 48px;line-height:0}
+.study-body .fig .ctx img{width:48px;height:auto}
+.study-body .fig .ctx .ctxl{white-space:nowrap}
+/* groups of 3 or 4 (Waypost posters, slides) */
+.jrow.grp{gap:var(--s-2)}
+.jrow.grp > .fig .pimg{padding:var(--s-2)}
+@media (max-width:719px){.jrow.grp[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.jrow.grp[style*="--n:3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* side projects line under the studies */
+.sidelink{display:inline-block;width:fit-content;align-self:flex-start;justify-self:start;font-size:var(--fs-3,20px);color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(230,226,216,.4);padding-bottom:2px}
+.sidelink:hover,.sidelink:focus-visible{border-bottom-color:currentColor}
+
+.dg .rflag{display:none}
+</style>
+<style>
+.sp{--bg:var(--powder);--fg:var(--navy)}
+.sp .g-band{background:var(--bg);color:var(--fg)}
+.sp .sp-title{font-size:clamp(48px,8vw,112px);font-weight:var(--w-bold);letter-spacing:var(--track-display);line-height:.95;margin:0 0 var(--s-4)}
+.sp .cs-head .thesis{margin-bottom:var(--s-4)}
+.sp .slot .fig img{max-width:560px!important}
+.sp-piece.nomedia .sp-media{display:none}.sp-piece.nomedia .sp-text{grid-column:2}@media (max-width:719px){.sp-piece.nomedia .sp-text{grid-column:1}}
+.sp .sp-back{display:inline-block;margin-bottom:var(--s-4);text-decoration:none}
+.sp .intro{display:flex;flex-direction:column;gap:14px;max-width:34em}
+.sp-list{display:flex;flex-direction:column;gap:clamp(48px,6vw,96px);padding-block:clamp(48px,6vw,96px)}
+.sp-piece{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);align-items:start}
+.sp-media img{display:block;width:100%;height:auto}
+.sp-media a{display:block;position:relative}
+.sp-watch{position:absolute;left:12px;bottom:12px;background:var(--navy);color:var(--cream);padding:6px 10px;font-size:12px;letter-spacing:var(--track-mono);text-transform:uppercase}
+.sp-media a:hover .sp-watch,.sp-media a:focus-visible .sp-watch{background:var(--cream);color:var(--navy)}
+.sp-text p{margin:0 0 12px;max-width:30em}
+.sp-t{margin:0 0 14px;font-size:var(--fs-4);font-weight:var(--w-bold);letter-spacing:var(--track-lead);line-height:1.15}
+.sp-t i{font-style:italic}
+.sp-sub{display:block;margin-top:8px;font-size:var(--fs-1);font-weight:var(--w-reg);letter-spacing:var(--track-mono);text-transform:uppercase;opacity:.75}
+.sp-held{min-height:120px;display:flex;align-items:flex-start}
+.sp h2.sp-detail{font-size:var(--fs-5,40px);font-weight:var(--w-bold);letter-spacing:var(--track-lead);margin:0 0 10px}
+.sp .rflag{display:block;max-width:40em;background:var(--yellow);color:var(--navy)!important;padding:6px 10px;font-family:var(--mono);font-size:12px;line-height:1.45;margin:6px 0 12px}
+@media (max-width:719px){.sp-piece{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="sp" id="page-side">
+  <section class="top"><header class="wrap head"><div class="id"><a class="brand" href="index.html">Tyler Bosch</a>
+    <p class="line" style="padding-bottom:6px">Design Strategy from pixel to policy</p></div></header></section>
+  <div class="g-band head"><div class="wrap cs-head">
+    <a class="sp-back mono" href="index.html">← Home</a>
+    <h1 class="sp-title">Side projects</h1>
+    <p class="thesis">Record covers and music videos for bands. 2011 to 2021.</p>
+    <div class="intro"><p>A band sends a song and a few words about what they want. I send back one image, or one cut.</p></div>
+  </div></div>
+  <section class="g-navy study-body">
+    <div class="wrap sp-list"><article class="sp-piece"><div class="sp-media"><a href="https://cripples.bandcamp.com/album/handbag" target="_blank" rel="noopener"><img src="img/side/cripples-handbag-cover-2021.jpg" width="1200" height="1200" style="max-width:1200px" loading="lazy" alt="The Cripples, Handbag, album cover."></a></div><div class="sp-text"><h2 class="sp-t"><span>The Cripples, <i>Handbag</i>.</span> <span class="mono sp-sub">Album cover, 2021.</span></h2><p>The band asked me for a cover and offered to pay. I did it for free. It came out digitally in March 2021, then on vinyl in a run of 100.</p></div></article><article class="sp-piece"><div class="sp-media"><a href="https://vimeo.com/113333800" target="_blank" rel="noopener"><img src="img/side/ononos-body-for-body-video-2014.jpg" width="1280" height="720" style="max-width:1280px" loading="lazy" alt="A frame from the ONONOS video Body for Body: a masked dancer in a black bodysuit between two kneeling figures, in front of red and white stripes. Opens the video on Vimeo."><span class="sp-watch mono">▶ Watch on Vimeo</span></a></div><div class="sp-text"><h2 class="sp-t"><span>ONONOS, "Body for Body".</span> <span class="mono sp-sub">Music video, 2014.</span></h2><p>I directed, edited and composited it. Kelly O filmed it. It came out at a show at Chop Suey, and I made the flyer for that night too.</p></div></article><article class="sp-piece"><div class="sp-media"><a href="img/side/telemesser-7in-front-2012.png" target="_blank" rel="noopener"><img src="img/side/telemesser-7in-front-2012.png" width="827" height="792" style="max-width:827px" loading="lazy" alt="The Telemesser 7-inch front cover: a line drawing with only the band&#x27;s name in its logo."></a></div><div class="sp-text"><h2 class="sp-t"><span>Telemesser, "Zero Ambition" / "Sick and Dumb".</span> <span class="mono sp-sub">7-inch sleeve, labels and logo, 2012.</span></h2><p>Told in full below.</p></div></article><article class="sp-piece"><div class="sp-media"><a href="https://vimeo.com/18680786" target="_blank" rel="noopener"><img src="img/side/gay-beast-video-2011.jpg" width="960" height="714" style="max-width:960px" loading="lazy" alt="A frame from the Gay Beast video We Keep Our Victims Ready: a blurred grey oval in black and white. Opens the video on Vimeo."><span class="sp-watch mono">▶ Watch on Vimeo</span></a></div><div class="sp-text"><h2 class="sp-t"><span>Gay Beast, "We Keep Our Victims Ready".</span> <span class="mono sp-sub">Music video, 2011.</span></h2><p>A booker in Europe asked for it online. I opened a Vimeo account to post it.</p></div></article></div>
+    <div class="wrap">
+      <h2 class="sp-detail">One in detail: the Telemesser 7-inch</h2>
+      <p class="thesis" style="margin:0 0 var(--s-5)">A sleeve, 2 labels and a logo for a 7-inch on Preop Records, 2012.</p>
+      <div class="slot"><h2 class="mono">The brief</h2><div class="body"><p>The band&#x27;s brief was a short list. Iconic. No band photos. No DIY collage. Neo-geo. Richard Serra. And one line about type: &quot;font seems really important.&quot;</p></div><div class="figs"><figure class="fig shot full"><div class="pimg"><a href="img/side/telemesser-7in-front-2012.png" target="_blank" rel="noopener"><img src="img/side/telemesser-7in-front-2012.png" width="827" height="792" style="max-width:827px" loading="lazy" alt="The finished Telemesser front cover."></a></div></figure></div></div><div class="slot"><h2 class="mono">6 concepts, no type</h2><div class="body"><p>I sent 6 concepts, front and back, with no type on any of them. I asked the band to pick a direction first.</p></div></div><div class="slot"><h2 class="mono">The front</h2><div class="body"><p>The only words on the front are the band&#x27;s name, in the logo I made for them. The drawing carries the rest and wraps onto the back.</p></div></div><div class="slot"><h2 class="mono">The labels</h2><div class="body"><p>The labels sit on the pressing plant&#x27;s template. Side, speed, song title, catalog number.</p></div><div class="figs"><figure class="fig shot full"><div class="pimg"><a href="img/side/telemesser-7in-labels-2012.png" target="_blank" rel="noopener"><img src="img/side/telemesser-7in-labels-2012.png" width="1161" height="544" style="max-width:1161px" loading="lazy" alt="The 2 Telemesser labels on the pressing plant&#x27;s template: side, 45 RPM, song title and PREOP-03."></a></div></figure></div></div><div class="slot"><h2 class="mono">The credit</h2><div class="body"><p>The back reads &quot;Sleeve Design by Tyler Bosch.&quot;</p></div></div>
+      <div class="slot"></div>
+    </div>
+    <nav class="wrap endnav" aria-label="Section navigation"><a class="back" href="index.html">← Home</a></nav>
+  </section>
+</main>
+</body></html>
