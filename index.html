@@ -64,14 +64,23 @@ b,strong{font-weight:var(--w-bold)}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 .mono{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;text-transform:uppercase;letter-spacing:var(--track-mono);font-weight:var(--w-reg)}
 
-/* header */
+/* header: name and the pixel line on one thin line, pinned to the top above everything (Tyler, 2026-12-21) */
+.toprow{position:sticky;top:0;z-index:70;background:var(--cream);color:var(--navy)}
+.toprow .row{padding-block:12px}
+.toprow .name{margin:0;font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead)}
+.toprow .brand{font-weight:var(--w-bold);color:var(--navy);text-decoration:none}
+.toprow .line{font-weight:var(--w-reg);margin-left:.35em}
 .top{background:var(--cream);color:var(--navy)}
-.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2) var(--s-5);padding-block:var(--s-4) var(--s-3)}
-.top .brand{display:block;font-size:var(--fs-4);font-weight:var(--w-bold);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);text-decoration:none}
-.top .line{font-size:var(--fs-4);font-weight:var(--w-reg);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);padding:0!important}
-.top .line.sub{margin-top:var(--s-2);font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
-.top .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);color:var(--navy)}
+.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2) var(--s-5);padding-block:var(--s-1) var(--s-3)}
+.top .line.sub{margin:0;font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
+.top .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin:0;padding:0;list-style:none;color:var(--navy)}
 .top .reach a{text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:899px){.top .head{grid-template-columns:minmax(0,1fr);align-items:start}}
+@media (max-width:719px){
+  .toprow .row{padding-block:10px}
+  .toprow .line{display:block;margin-left:0}
+}
+.sw-x{top:calc(var(--toph,64px) + 12px)!important}
 
 /* bands */
 main{min-height:100vh;display:flex;flex-direction:column}
@@ -165,7 +174,6 @@ a.card:hover .title span,a.card:focus-visible .title span{background-size:100% 3
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media (max-width:899px){
-  .top .head{grid-template-columns:minmax(0,1fr);align-items:start}
   .card .thumb{display:none}
   .sumrow{grid-template-columns:minmax(0,1fr)}
 }
@@ -649,13 +657,14 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
 <div id="m1" hidden></div>
 
 <main id="page-home" data-page="home">
+  <div class="toprow">
+    <div class="wrap row">
+      <p class="name"><a class="brand" href="#" data-go="home">Tyler Bosch</a> <span class="line">Design Strategy from pixel to policy</span></p>
+    </div>
+  </div>
   <section class="top">
     <header class="wrap head">
-      <div class="id">
-        <a class="brand" href="#" data-go="home">Tyler Bosch</a>
-        <p class="line" style="padding-bottom:6px">Design Strategy from pixel to policy</p>
-        <p class="line sub">Product designer for complex workflows, and for the organizations behind them. Open to full-time roles and consulting.</p>
-      </div>
+      <p class="line sub">Product designer for complex workflows, and for the organizations behind them. Open to full-time roles and consulting.</p>
       <ul class="reach mono">
         <li><a href="mailto:tyler.bosch@gmail.com">tyler.bosch@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/tb9" target="_blank" rel="noopener">linkedin.com</a></li>
@@ -681,7 +690,7 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
           <div class="wrap sum"></div>
         </div>
         <section class="g-navy study-body">
-          <div class="wrap"><div class="slot"><h2 class="mono">The path</h2><div class="body"><p>Since then it's pulled me from brand into product, from product into enterprise systems, and from systems into helping organizations decide what matters.</p><p>Most of that has been products: internal finance tools at Amazon, analytics for streaming platforms at Whip Media, a direct-to-consumer apparel site at SanMar.</p><p>The through line: design is people working a problem out together, deciding what's important and why. I zoom in and out until that's clear.</p></div></div><div class="slot"><h2 class="mono">How I work</h2><div class="body"><p>What pulls me in is overlapping systems with constraints that haven't been named yet. I step back and ask whether we need both systems, one, or neither. Sometimes the systems are fine and I was looking at it wrong.</p><p>My first 2 weeks are mostly talking to people. At Waypost that was 3 surveys, one of them 189 questions for the advocates. The people doing the work usually know what's wrong. They just haven't been asked in a way that let them say it.</p></div></div><div class="slot"><h2 class="mono">The question</h2><div class="body"><p>Is this actually the problem, or is this where the problem is showing up?</p><p>A confusing interface is often the visible end of a broken process or unclear ownership. So I work at whichever scale the fix belongs. Sometimes that's the screen. Sometimes it's who's allowed to decide.</p></div></div><div class="slot"><h2 class="mono">Recently</h2><div class="body"><p>From December 2025 to December 2026 I was embedded with Waypost, a survivor services nonprofit with a 50-year history, during an organizational transition. I start by surveying how work moves through the organization, digital and human, and design the tools and shared language people use to do it.</p><p>Strategy only matters once it turns into something people use. I still make those things, and I still like making them.</p></div></div><div class="slot"><h2 class="mono">AI</h2><div class="body"><p>I use Claude myself, and at Waypost saved Gemini assistants did a lot of the repetitive work. They never see client records.</p><p>Models get things wrong. All the time. So I check everything one hands me, and I've been burned enough to mean it.</p><p>They take over parts of a process. The judgment stays with the person.</p></div></div><div class="slot"><h2 class="mono">Outside work</h2><div class="body"><p>I've always liked style and clothes, so I buy and resell vintage workwear.</p><p><a href="side-projects.html">Side projects. Record covers and music videos for bands.</a></p></div></div></div>
+          <div class="wrap"><div class="slot"><h2 class="mono">The path</h2><div class="body"><p>Since then it's pulled me from brand into product, from product into enterprise systems, and from systems into helping organizations decide what matters.</p><p>Most of that has been products: internal finance tools at Amazon, analytics for streaming platforms at Whip Media, a direct-to-consumer apparel site at SanMar.</p><p>The through line: design is people working a problem out together, deciding what's important and why. I zoom in and out until that's clear.</p></div></div><div class="slot"><h2 class="mono">How I work</h2><div class="body"><p>What pulls me in is overlapping systems with constraints that haven't been named yet. I step back and ask whether we need both systems, one, or neither. Sometimes the systems are fine and I was looking at it wrong.</p><p>My first 2 weeks are mostly talking to people. At Waypost that was 3 surveys, one of them 189 questions for the advocates. The people doing the work usually know what's wrong. They just haven't been asked in a way that let them say it.</p></div></div><div class="slot"><h2 class="mono">The question</h2><div class="body"><p>Is this actually the problem, or is this where the problem is showing up?</p><p>A confusing interface is often the visible end of a broken process or unclear ownership. So I work at whichever scale the fix belongs. Sometimes that's the screen. Sometimes it's who's allowed to decide.</p></div></div><div class="slot"><h2 class="mono">Recently</h2><div class="body"><p>From December 2025 to December 2026 I was embedded with Waypost, a survivor services nonprofit with a 50-year history, during an organizational transition. I start by surveying how work moves through the organization, digital and human, and design the tools and shared language people use to do it.</p><p>Strategy only matters once it turns into something people use. I still make those things, and I still like making them.</p></div></div><div class="slot"><h2 class="mono">AI</h2><div class="body"><p>I use Claude myself, and at Waypost saved Gemini assistants did a lot of the repetitive work. They never see client records.</p><p>Models get things wrong. All the time. So I check everything one hands me, and I've been burned enough to mean it.</p><p>They take over parts of a process. The judgment stays with the person.</p></div></div><div class="slot"><h2 class="mono">Outside work</h2><div class="body"><p>I've always liked style and clothes, so I buy and resell vintage workwear.</p><p><a href="side-projects.html">Side Projects. Record covers and music videos for bands.</a></p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="about">← Close</a>
           </nav>
@@ -831,7 +840,16 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
         </section>
       </div>
     </li>
-    <li class="acc" style="--i:5;--bg:var(--navy);--fg:var(--cream)"><div class="card"><div class="wrap in"><a class="sidelink" href="side-projects.html">Side projects. Record covers and music videos for bands.</a></div></div></li>
+    <li class="acc" id="acc-side" data-study="side" style="--i:5;--bg:#3e321c;--fg:var(--cream)">
+      <a class="card st" href="side-projects.html">
+        <div class="wrap in">
+          <div class="lead">
+            <p class="mono num">Record covers, Music videos · Bands</p>
+            <h2 class="title"><span>Side Projects</span><i class="arr" aria-hidden="true">→</i></h2>
+          </div>
+        </div>
+      </a>
+    </li>
   </ul>
 </main>
 
@@ -846,7 +864,7 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
   var band = document.getElementById('m1');
   var cards = document.getElementById('cards');
   var accs = {};
-  document.querySelectorAll('.acc[data-study]').forEach(function(a){ accs[a.getAttribute('data-study')] = a; });
+  document.querySelectorAll('.acc[data-study]').forEach(function(a){ if (a.querySelector('.panel')) accs[a.getAttribute('data-study')] = a; });
   var open = null, busy = false, ticking = false;
 
   function reduced(){ return mq.matches; }
@@ -867,7 +885,7 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
       else if (Object.prototype.hasOwnProperty.call(HASH, h)) history.replaceState(null, '', location.pathname + location.search);
     } catch(e){}
   }
-  function topOf(el){ return el.getBoundingClientRect().top + window.pageYOffset; }
+  function topOf(el){ var r = document.querySelector('.toprow'); return el.getBoundingClientRect().top + window.pageYOffset - (r ? r.offsetHeight : 0); }
   function scrollToY(y, smooth){ window.scrollTo({ top: Math.max(0, y), behavior: (smooth && !reduced()) ? 'smooth' : 'auto' }); }
 
   function build(){
@@ -1265,5 +1283,8 @@ if (window.gsap && window.ScrollTrigger && !mq.matches) {
   on(accs.find(a => a.classList.contains('open')) || null);
 }
 }
-</script></body>
+</script><script>
+(function(){var r=document.querySelector('.toprow');if(!r)return;var f=function(){document.documentElement.style.setProperty('--toph',r.offsetHeight+'px')};f();addEventListener('resize',f);})();
+</script>
+</body>
 </html>
