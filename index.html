@@ -64,14 +64,23 @@ b,strong{font-weight:var(--w-bold)}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 .mono{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;text-transform:uppercase;letter-spacing:var(--track-mono);font-weight:var(--w-reg)}
 
-/* header */
+/* header: name, the pixel line and the links on one line, pinned to the top (Tyler, 2026-12-21) */
+.toprow{position:sticky;top:0;z-index:55;background:var(--cream);color:var(--navy)}
+.toprow .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-5);padding-block:var(--s-3)}
+.toprow .name{margin:0;font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead)}
+.toprow .brand{font-weight:var(--w-bold);color:var(--navy);text-decoration:none}
+.toprow .line{font-weight:var(--w-reg);margin-left:.35em}
+.toprow .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin:0;padding:0;list-style:none;color:var(--navy)}
+.toprow .reach a{text-decoration:underline;text-decoration-thickness:1px}
 .top{background:var(--cream);color:var(--navy)}
-.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2) var(--s-5);padding-block:var(--s-4) var(--s-3)}
-.top .brand{display:block;font-size:var(--fs-4);font-weight:var(--w-bold);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);text-decoration:none}
-.top .line{font-size:var(--fs-4);font-weight:var(--w-reg);line-height:var(--lh-lead);letter-spacing:var(--track-lead);color:var(--navy);padding:0!important}
-.top .line.sub{margin-top:var(--s-2);font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
-.top .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);color:var(--navy)}
-.top .reach a{text-decoration:underline;text-decoration-thickness:1px}
+.top .head{padding-block:0 var(--s-3)}
+.top .line.sub{margin:0;font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
+@media (max-width:719px){
+  .toprow .row{flex-direction:column;align-items:flex-start;gap:var(--s-1)}
+  .toprow .line{display:block;margin-left:0}
+  .toprow .reach{gap:var(--s-1) 10px}
+}
+.sw-x{top:calc(var(--toph,64px) + 12px)!important}
 
 /* bands */
 main{min-height:100vh;display:flex;flex-direction:column}
@@ -165,7 +174,6 @@ a.card:hover .title span,a.card:focus-visible .title span{background-size:100% 3
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media (max-width:899px){
-  .top .head{grid-template-columns:minmax(0,1fr);align-items:start}
   .card .thumb{display:none}
   .sumrow{grid-template-columns:minmax(0,1fr)}
 }
@@ -591,11 +599,10 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
 /* ---- Swatch v2: slivers on top, everything moves vertically ---- */
 .cards.armed .acc{clip-path:none!important}.cards.armed .card .in{opacity:1!important;transform:none!important}
 .cards.build .acc,.cards.build .card .in{animation:none!important}
-/* one spectrum per band, lightest at the top (flipped 2026-12-21): s1 s2 s3 (slivers above the type), the band, s4 s5 (slivers below, lighter) */
+/* one spectrum per band, darkest at the top: s1 s2 s3 (slivers above the type), the band, s4 s5 (slivers below, lighter) */
 /* every band keeps its own background and type color; only the slivers carry the spectrum */
-/* 2026-12-21, Tyler: flipped, light at the top to dark at the bottom (s1 lightest, s5 darkest) */
-.acc[data-study]{--s1:oklch(from var(--bg) min(.97, calc(l + .21)) calc(c * .6) h);--s2:oklch(from var(--bg) min(.95, calc(l + .14)) calc(c * .7) h);--s3:oklch(from var(--bg) min(.93, calc(l + .07)) calc(c * .8) h);
-  --s4:oklch(from var(--bg) calc(l - .07) c h);--s5:oklch(from var(--bg) calc(l - .14) c h);
+.acc[data-study]{--s1:oklch(from var(--bg) calc(l - .21) c h);--s2:oklch(from var(--bg) calc(l - .14) c h);--s3:oklch(from var(--bg) calc(l - .07) c h);
+  --s4:oklch(from var(--bg) min(.95, calc(l + .07)) calc(c * .8) h);--s5:oklch(from var(--bg) min(.97, calc(l + .14)) calc(c * .6) h);
   --tone-1:var(--s3)!important;--tone-2:var(--s2)!important;--tone-3:var(--s1)!important;--slt:10px;--slb:10px}
 .acc[data-study]:not(.open) > .card .in{padding-top:calc(var(--s-3) + var(--slt) * 3);padding-bottom:calc(var(--s-3) + var(--slb) * 2)}
 @media (max-width:719px){.acc[data-study]{--slt:7px;--slb:7px}.acc[data-study]:not(.open) .card .in{padding-right:var(--gut)}}
@@ -644,35 +651,25 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
 .sw-bar{position:absolute;left:0;top:6px;height:10px;width:var(--w,80px);box-sizing:border-box;border:1px solid var(--oc,var(--tone));pointer-events:none}
 .sw-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--tone) 0 25%,var(--tone-1) 25% 50%,var(--tone-2) 50% 75%,var(--tone-3) 75% 100%);clip-path:inset(0 100% 0 0)}
 
-/* sticky name: name + the pixel line stay pinned once the header scrolls away (Tyler, 2026-12-21) */
-.pin{position:fixed;top:0;left:0;right:0;z-index:55;background:var(--cream);color:var(--navy);border-bottom:1px solid color-mix(in srgb,var(--navy) 12%,transparent);
-  transform:translateY(-100%);transition:transform .25s var(--ease,ease)}
-.pin.on{transform:none}
-.pin .wrap{padding-block:12px}
-.pin .brand{display:inline;font-size:var(--fs-3);font-weight:var(--w-bold);color:var(--navy);text-decoration:none;letter-spacing:var(--track-lead)}
-.pin .line{display:inline;margin:0 0 0 .6em;font-size:var(--fs-3);letter-spacing:var(--track-lead)}
-@media (max-width:719px){.pin .line{display:block;margin:0}}
-@media (prefers-reduced-motion:reduce){.pin{transition:none}}
-@media (min-width:720px){.sw-x{top:5px}}
 </style>
 </head>
 <body>
 <div id="m1" hidden></div>
-<div class="pin" id="pin" aria-hidden="true"><div class="wrap"><a class="brand" href="#" data-go="home" tabindex="-1">Tyler Bosch</a><p class="line">Design Strategy from pixel to policy</p></div></div>
 
 <main id="page-home" data-page="home">
-  <section class="top">
-    <header class="wrap head">
-      <div class="id">
-        <a class="brand" href="#" data-go="home">Tyler Bosch</a>
-        <p class="line" style="padding-bottom:6px">Design Strategy from pixel to policy</p>
-        <p class="line sub">Product designer for complex workflows, and for the organizations behind them. Open to full-time roles and consulting.</p>
-      </div>
+  <div class="toprow">
+    <div class="wrap row">
+      <p class="name"><a class="brand" href="#" data-go="home">Tyler Bosch</a> <span class="line">Design Strategy from pixel to policy</span></p>
       <ul class="reach mono">
         <li><a href="mailto:tyler.bosch@gmail.com">tyler.bosch@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/tb9" target="_blank" rel="noopener">linkedin.com</a></li>
         <li><a href="Tyler-Bosch-Resume.pdf">Resume</a></li>
       </ul>
+    </div>
+  </div>
+  <section class="top">
+    <header class="wrap head">
+      <p class="line sub">Product designer for complex workflows, and for the organizations behind them. Open to full-time roles and consulting.</p>
     </header>
   </section>
 
@@ -1287,8 +1284,7 @@ if (window.gsap && window.ScrollTrigger && !mq.matches) {
 }
 }
 </script><script>
-(function(){var pin=document.getElementById('pin'),ln=document.querySelector('.top .line');if(!pin||!ln||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(es){es.forEach(function(e){var gone=!e.isIntersecting&&e.boundingClientRect.top<0;pin.classList.toggle('on',gone);pin.setAttribute('aria-hidden',gone?'false':'true');pin.querySelector('a').tabIndex=gone?0:-1;});}).observe(ln);})();
+(function(){var r=document.querySelector('.toprow');if(!r)return;var f=function(){document.documentElement.style.setProperty('--toph',r.offsetHeight+'px')};f();addEventListener('resize',f);})();
 </script>
 </body>
 </html>
