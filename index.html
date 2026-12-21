@@ -831,7 +831,16 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
         </section>
       </div>
     </li>
-    <li class="acc" style="--i:5;--bg:var(--navy);--fg:var(--cream)"><div class="card"><div class="wrap in"><a class="sidelink" href="side-projects.html">Side projects. Record covers and music videos for bands.</a></div></div></li>
+    <li class="acc" id="acc-side" data-study="side" style="--i:5;--bg:var(--navy);--fg:var(--cream)">
+      <a class="card st" href="side-projects.html">
+        <div class="wrap in">
+          <div class="lead">
+            <p class="mono num">Record covers, Music videos · Bands<span class="when-in">2011 to 2021</span></p>
+            <h2 class="title"><span>Side projects</span><i class="arr" aria-hidden="true">→</i></h2>
+          </div>
+        </div>
+      </a>
+    </li>
   </ul>
 </main>
 
@@ -846,7 +855,7 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
   var band = document.getElementById('m1');
   var cards = document.getElementById('cards');
   var accs = {};
-  document.querySelectorAll('.acc[data-study]').forEach(function(a){ accs[a.getAttribute('data-study')] = a; });
+  document.querySelectorAll('.acc[data-study]').forEach(function(a){ if (a.querySelector('.panel')) accs[a.getAttribute('data-study')] = a; });
   var open = null, busy = false, ticking = false;
 
   function reduced(){ return mq.matches; }
