@@ -64,21 +64,21 @@ b,strong{font-weight:var(--w-bold)}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 .mono{font-family:var(--mono);font-size:var(--fs-1);line-height:1.45;text-transform:uppercase;letter-spacing:var(--track-mono);font-weight:var(--w-reg)}
 
-/* header: name, the pixel line and the links on one line, pinned to the top (Tyler, 2026-12-21) */
-.toprow{position:sticky;top:0;z-index:55;background:var(--cream);color:var(--navy)}
-.toprow .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-5);padding-block:var(--s-3)}
+/* header: name and the pixel line on one thin line, pinned to the top above everything (Tyler, 2026-12-21) */
+.toprow{position:sticky;top:0;z-index:70;background:var(--cream);color:var(--navy)}
+.toprow .row{padding-block:12px}
 .toprow .name{margin:0;font-size:var(--fs-4);line-height:var(--lh-lead);letter-spacing:var(--track-lead)}
 .toprow .brand{font-weight:var(--w-bold);color:var(--navy);text-decoration:none}
 .toprow .line{font-weight:var(--w-reg);margin-left:.35em}
-.toprow .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin:0;padding:0;list-style:none;color:var(--navy)}
-.toprow .reach a{text-decoration:underline;text-decoration-thickness:1px}
 .top{background:var(--cream);color:var(--navy)}
-.top .head{padding-block:0 var(--s-3)}
+.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2) var(--s-5);padding-block:var(--s-1) var(--s-3)}
 .top .line.sub{margin:0;font-size:var(--fs-3);line-height:1.5;letter-spacing:0;color:var(--ink2l);max-width:var(--measure)}
+.top .reach{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin:0;padding:0;list-style:none;color:var(--navy)}
+.top .reach a{text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:899px){.top .head{grid-template-columns:minmax(0,1fr);align-items:start}}
 @media (max-width:719px){
-  .toprow .row{flex-direction:column;align-items:flex-start;gap:var(--s-1)}
+  .toprow .row{padding-block:10px}
   .toprow .line{display:block;margin-left:0}
-  .toprow .reach{gap:var(--s-1) 10px}
 }
 .sw-x{top:calc(var(--toph,64px) + 12px)!important}
 
@@ -660,16 +660,16 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
   <div class="toprow">
     <div class="wrap row">
       <p class="name"><a class="brand" href="#" data-go="home">Tyler Bosch</a> <span class="line">Design Strategy from pixel to policy</span></p>
-      <ul class="reach mono">
-        <li><a href="mailto:tyler.bosch@gmail.com">tyler.bosch@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/tb9" target="_blank" rel="noopener">linkedin.com</a></li>
-        <li><a href="Tyler-Bosch-Resume.pdf">Resume</a></li>
-      </ul>
     </div>
   </div>
   <section class="top">
     <header class="wrap head">
       <p class="line sub">Product designer for complex workflows, and for the organizations behind them. Open to full-time roles and consulting.</p>
+      <ul class="reach mono">
+        <li><a href="mailto:tyler.bosch@gmail.com">tyler.bosch@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/tb9" target="_blank" rel="noopener">linkedin.com</a></li>
+        <li><a href="Tyler-Bosch-Resume.pdf">Resume</a></li>
+      </ul>
     </header>
   </section>
 
@@ -885,7 +885,7 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
       else if (Object.prototype.hasOwnProperty.call(HASH, h)) history.replaceState(null, '', location.pathname + location.search);
     } catch(e){}
   }
-  function topOf(el){ return el.getBoundingClientRect().top + window.pageYOffset; }
+  function topOf(el){ var r = document.querySelector('.toprow'); return el.getBoundingClientRect().top + window.pageYOffset - (r ? r.offsetHeight : 0); }
   function scrollToY(y, smooth){ window.scrollTo({ top: Math.max(0, y), behavior: (smooth && !reduced()) ? 'smooth' : 'auto' }); }
 
   function build(){
