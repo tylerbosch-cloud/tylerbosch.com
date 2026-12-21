@@ -591,10 +591,11 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
 /* ---- Swatch v2: slivers on top, everything moves vertically ---- */
 .cards.armed .acc{clip-path:none!important}.cards.armed .card .in{opacity:1!important;transform:none!important}
 .cards.build .acc,.cards.build .card .in{animation:none!important}
-/* one spectrum per band, darkest at the top: s1 s2 s3 (slivers above the type), the band, s4 s5 (slivers below, lighter) */
+/* one spectrum per band, lightest at the top (flipped 2026-12-21): s1 s2 s3 (slivers above the type), the band, s4 s5 (slivers below, lighter) */
 /* every band keeps its own background and type color; only the slivers carry the spectrum */
-.acc[data-study]{--s1:oklch(from var(--bg) calc(l - .21) c h);--s2:oklch(from var(--bg) calc(l - .14) c h);--s3:oklch(from var(--bg) calc(l - .07) c h);
-  --s4:oklch(from var(--bg) min(.95, calc(l + .07)) calc(c * .8) h);--s5:oklch(from var(--bg) min(.97, calc(l + .14)) calc(c * .6) h);
+/* 2026-12-21, Tyler: flipped, light at the top to dark at the bottom (s1 lightest, s5 darkest) */
+.acc[data-study]{--s1:oklch(from var(--bg) min(.97, calc(l + .21)) calc(c * .6) h);--s2:oklch(from var(--bg) min(.95, calc(l + .14)) calc(c * .7) h);--s3:oklch(from var(--bg) min(.93, calc(l + .07)) calc(c * .8) h);
+  --s4:oklch(from var(--bg) calc(l - .07) c h);--s5:oklch(from var(--bg) calc(l - .14) c h);
   --tone-1:var(--s3)!important;--tone-2:var(--s2)!important;--tone-3:var(--s1)!important;--slt:10px;--slb:10px}
 .acc[data-study]:not(.open) > .card .in{padding-top:calc(var(--s-3) + var(--slt) * 3);padding-bottom:calc(var(--s-3) + var(--slb) * 2)}
 @media (max-width:719px){.acc[data-study]{--slt:7px;--slb:7px}.acc[data-study]:not(.open) .card .in{padding-right:var(--gut)}}
@@ -643,10 +644,21 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
 .sw-bar{position:absolute;left:0;top:6px;height:10px;width:var(--w,80px);box-sizing:border-box;border:1px solid var(--oc,var(--tone));pointer-events:none}
 .sw-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--tone) 0 25%,var(--tone-1) 25% 50%,var(--tone-2) 50% 75%,var(--tone-3) 75% 100%);clip-path:inset(0 100% 0 0)}
 
+/* sticky name: name + the pixel line stay pinned once the header scrolls away (Tyler, 2026-12-21) */
+.pin{position:fixed;top:0;left:0;right:0;z-index:55;background:var(--cream);color:var(--navy);border-bottom:1px solid color-mix(in srgb,var(--navy) 12%,transparent);
+  transform:translateY(-100%);transition:transform .25s var(--ease,ease)}
+.pin.on{transform:none}
+.pin .wrap{padding-block:12px}
+.pin .brand{display:inline;font-size:var(--fs-3);font-weight:var(--w-bold);color:var(--navy);text-decoration:none;letter-spacing:var(--track-lead)}
+.pin .line{display:inline;margin:0 0 0 .6em;font-size:var(--fs-3);letter-spacing:var(--track-lead)}
+@media (max-width:719px){.pin .line{display:block;margin:0}}
+@media (prefers-reduced-motion:reduce){.pin{transition:none}}
+@media (min-width:720px){.sw-x{top:5px}}
 </style>
 </head>
 <body>
 <div id="m1" hidden></div>
+<div class="pin" id="pin" aria-hidden="true"><div class="wrap"><a class="brand" href="#" data-go="home" tabindex="-1">Tyler Bosch</a><p class="line">Design Strategy from pixel to policy</p></div></div>
 
 <main id="page-home" data-page="home">
   <section class="top">
@@ -681,7 +693,7 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
           <div class="wrap sum"></div>
         </div>
         <section class="g-navy study-body">
-          <div class="wrap"><div class="slot"><h2 class="mono">The path</h2><div class="body"><p>Since then it's pulled me from brand into product, from product into enterprise systems, and from systems into helping organizations decide what matters.</p><p>Most of that has been products: internal finance tools at Amazon, analytics for streaming platforms at Whip Media, a direct-to-consumer apparel site at SanMar.</p><p>The through line: design is people working a problem out together, deciding what's important and why. I zoom in and out until that's clear.</p></div></div><div class="slot"><h2 class="mono">How I work</h2><div class="body"><p>What pulls me in is overlapping systems with constraints that haven't been named yet. I step back and ask whether we need both systems, one, or neither. Sometimes the systems are fine and I was looking at it wrong.</p><p>My first 2 weeks are mostly talking to people. At Waypost that was 3 surveys, one of them 189 questions for the advocates. The people doing the work usually know what's wrong. They just haven't been asked in a way that let them say it.</p></div></div><div class="slot"><h2 class="mono">The question</h2><div class="body"><p>Is this actually the problem, or is this where the problem is showing up?</p><p>A confusing interface is often the visible end of a broken process or unclear ownership. So I work at whichever scale the fix belongs. Sometimes that's the screen. Sometimes it's who's allowed to decide.</p></div></div><div class="slot"><h2 class="mono">Recently</h2><div class="body"><p>From December 2025 to December 2026 I was embedded with Waypost, a survivor services nonprofit with a 50-year history, during an organizational transition. I start by surveying how work moves through the organization, digital and human, and design the tools and shared language people use to do it.</p><p>Strategy only matters once it turns into something people use. I still make those things, and I still like making them.</p></div></div><div class="slot"><h2 class="mono">AI</h2><div class="body"><p>I use Claude myself, and at Waypost saved Gemini assistants did a lot of the repetitive work. They never see client records.</p><p>Models get things wrong. All the time. So I check everything one hands me, and I've been burned enough to mean it.</p><p>They take over parts of a process. The judgment stays with the person.</p></div></div><div class="slot"><h2 class="mono">Outside work</h2><div class="body"><p>I've always liked style and clothes, so I buy and resell vintage workwear.</p><p><a href="side-projects.html">Side projects. Record covers and music videos for bands.</a></p></div></div></div>
+          <div class="wrap"><div class="slot"><h2 class="mono">The path</h2><div class="body"><p>Since then it's pulled me from brand into product, from product into enterprise systems, and from systems into helping organizations decide what matters.</p><p>Most of that has been products: internal finance tools at Amazon, analytics for streaming platforms at Whip Media, a direct-to-consumer apparel site at SanMar.</p><p>The through line: design is people working a problem out together, deciding what's important and why. I zoom in and out until that's clear.</p></div></div><div class="slot"><h2 class="mono">How I work</h2><div class="body"><p>What pulls me in is overlapping systems with constraints that haven't been named yet. I step back and ask whether we need both systems, one, or neither. Sometimes the systems are fine and I was looking at it wrong.</p><p>My first 2 weeks are mostly talking to people. At Waypost that was 3 surveys, one of them 189 questions for the advocates. The people doing the work usually know what's wrong. They just haven't been asked in a way that let them say it.</p></div></div><div class="slot"><h2 class="mono">The question</h2><div class="body"><p>Is this actually the problem, or is this where the problem is showing up?</p><p>A confusing interface is often the visible end of a broken process or unclear ownership. So I work at whichever scale the fix belongs. Sometimes that's the screen. Sometimes it's who's allowed to decide.</p></div></div><div class="slot"><h2 class="mono">Recently</h2><div class="body"><p>From December 2025 to December 2026 I was embedded with Waypost, a survivor services nonprofit with a 50-year history, during an organizational transition. I start by surveying how work moves through the organization, digital and human, and design the tools and shared language people use to do it.</p><p>Strategy only matters once it turns into something people use. I still make those things, and I still like making them.</p></div></div><div class="slot"><h2 class="mono">AI</h2><div class="body"><p>I use Claude myself, and at Waypost saved Gemini assistants did a lot of the repetitive work. They never see client records.</p><p>Models get things wrong. All the time. So I check everything one hands me, and I've been burned enough to mean it.</p><p>They take over parts of a process. The judgment stays with the person.</p></div></div><div class="slot"><h2 class="mono">Outside work</h2><div class="body"><p>I've always liked style and clothes, so I buy and resell vintage workwear.</p><p><a href="side-projects.html">Side Projects. Record covers and music videos for bands.</a></p></div></div></div>
           <nav class="wrap endnav" aria-label="Section navigation">
             <a class="back" href="#" data-close="about">← Close</a>
           </nav>
@@ -831,12 +843,12 @@ a.card:hover .title .arr,a.card:focus-visible .title .arr{opacity:1;transform:tr
         </section>
       </div>
     </li>
-    <li class="acc" id="acc-side" data-study="side" style="--i:5;--bg:var(--navy);--fg:var(--cream)">
+    <li class="acc" id="acc-side" data-study="side" style="--i:5;--bg:#3e321c;--fg:var(--cream)">
       <a class="card st" href="side-projects.html">
         <div class="wrap in">
           <div class="lead">
-            <p class="mono num">Record covers, Music videos · Bands<span class="when-in">2011 to 2021</span></p>
-            <h2 class="title"><span>Side projects</span><i class="arr" aria-hidden="true">→</i></h2>
+            <p class="mono num">Record covers, Music videos · Bands</p>
+            <h2 class="title"><span>Side Projects</span><i class="arr" aria-hidden="true">→</i></h2>
           </div>
         </div>
       </a>
@@ -1274,5 +1286,9 @@ if (window.gsap && window.ScrollTrigger && !mq.matches) {
   on(accs.find(a => a.classList.contains('open')) || null);
 }
 }
-</script></body>
+</script><script>
+(function(){var pin=document.getElementById('pin'),ln=document.querySelector('.top .line');if(!pin||!ln||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(es){es.forEach(function(e){var gone=!e.isIntersecting&&e.boundingClientRect.top<0;pin.classList.toggle('on',gone);pin.setAttribute('aria-hidden',gone?'false':'true');pin.querySelector('a').tabIndex=gone?0:-1;});}).observe(ln);})();
+</script>
+</body>
 </html>
