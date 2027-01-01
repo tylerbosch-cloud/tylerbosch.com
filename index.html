@@ -999,6 +999,11 @@ html body #panel-about .g-band.head .wrap.sum{display:none!important}
 html body #panel-about .g-band.head{padding-top:0!important;padding-bottom:0!important}
 html body #panel-about .study-body,html body #panel-about .study-body > .wrap{padding-top:0!important}
 html body #panel-about .study-body .wrap > .slot:first-child{border-top:0!important}
+</style><style id="r35-css">
+html body .foot .foot-strip{background:#1c2538!important;min-height:0!important;display:block}
+html body .foot .foot-row{position:relative;padding-top:24px!important;padding-bottom:24px!important}
+html body .foot .foot-row::before{content:"";position:absolute;top:0;left:var(--gut);right:var(--gut);height:1px;background:rgba(255,255,255,.35)}
+html body .foot .reach a{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-decoration-color:#fff!important}
 </style><style id="closeA-css">.sw-x .ic-x,.sw-x .x-lb{display:none}@media (max-width:719px){.sw-x{top:var(--xtop,98px)!important;right:16px!important;width:auto!important;height:44px!important;padding:0 16px 0 14px!important;border-radius:22px!important;display:inline-flex!important;align-items:center;gap:8px;color:#fff!important;background:rgba(28,37,56,.72)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35)!important;font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1}.sw-x[hidden]{display:none!important}.sw-x .ic-up{display:none}.sw-x .ic-x{display:block;width:18px;height:18px}.sw-x .x-lb{display:inline}.sw-x:hover{background:rgba(28,37,56,.86)!important;color:#fff!important}.acc.open > .card .wrap.in{padding-top:68px}}</style></head>
 <body>
 <div id="m1" hidden></div>
@@ -1831,10 +1836,5 @@ function tint(){[].forEach.call(document.querySelectorAll('.acc .study-body .pm'
 })}
 if(document.readyState!=='loading')setTimeout(tint,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(tint,0)});
 setTimeout(tint,600);
-})();</script><script id="r32b-js">(function(){
-function paint(){var st=document.querySelector('.foot .foot-strip');if(!st)return;var r=st.getBoundingClientRect();
-[].forEach.call(st.querySelectorAll('.reach a'),function(a){var b=a.getBoundingClientRect(),x=(b.left+b.width/2-r.left)/r.width,seg=Math.min(4,Math.max(0,Math.floor(x*5)));a.style.setProperty('--stw',r.width+'px');a.style.setProperty('--bx',(r.left-b.left)+'px');a.classList.toggle('on-light',seg===3)})}
-if(document.readyState!=='loading')paint();else document.addEventListener('DOMContentLoaded',paint);
-addEventListener('load',paint);addEventListener('resize',paint);if(document.fonts)document.fonts.ready.then(paint);
 })();</script><script>(function(){var x=document.querySelector(".sw-x"),r=document.querySelector(".toprow");if(!x||!r)return;var q=0;function f(){q=0;x.style.setProperty("--xtop",Math.round(r.getBoundingClientRect().bottom+12)+"px")}function k(){if(!q){q=1;requestAnimationFrame(f)}}addEventListener("scroll",k,{passive:true});addEventListener("resize",k);new MutationObserver(k).observe(x,{attributes:true});f()})();</script></body>
 </html>
